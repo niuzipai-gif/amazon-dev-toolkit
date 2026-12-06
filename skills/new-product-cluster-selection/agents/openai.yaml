@@ -1,0 +1,4 @@
+interface:
+  display_name: "新品簇选品"
+  short_description: "从近期上架且多个新品同步出单的新品簇中筛选可测产品"
+  default_prompt: "用新品簇优先模式找一批近期上架、多个新品同时出单且符合公司供应链风格的 Amazon 产品"

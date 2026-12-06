@@ -1,0 +1,7 @@
+interface:
+  display_name: "亚马逊评论证据分析"
+  short_description: "用可回溯评论证据分析亚马逊痛点与改进方向"
+  default_prompt: "Use $amazon-review-evidence-analysis to analyze 1–3 star reviews for a specified Amazon ASIN, marketplace, and variant with source-backed themes."
+
+policy:
+  allow_implicit_invocation: true

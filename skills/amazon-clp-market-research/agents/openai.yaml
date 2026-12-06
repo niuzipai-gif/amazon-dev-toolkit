@@ -1,0 +1,4 @@
+interface:
+  display_name: "Amazon 关联商品与竞品快查"
+  short_description: "按需用 CLP 页面发现竞品和属性线索，结合调研问题灵活取证"
+  default_prompt: "使用 $amazon-clp-market-research，结合当前站点和 ASIN 判断是否需要 CLP 入口，并提炼有依据的竞品线索。"

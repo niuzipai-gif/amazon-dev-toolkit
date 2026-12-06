@@ -1,0 +1,128 @@
+{
+  "template_id": "uk",
+  "document_title": "留言薄套装—上架文档示例",
+  "marketplace": "英国",
+  "account": "UK-ACCOUNT",
+  "dimensions_cm": "30 × 20 × 3",
+  "weight_g": "800",
+  "cost_cny": "10.00",
+  "lead_time": "10天",
+  "variants": [
+    {
+      "label": "变体一",
+      "chinese": "生日",
+      "english": "Birthday",
+      "price": "16.99"
+    },
+    {
+      "label": "变体二",
+      "chinese": "婚礼",
+      "english": "Wedding",
+      "price": "16.99"
+    },
+    {
+      "label": "变体三",
+      "chinese": "迎婴派对",
+      "english": "Baby Shower",
+      "price": "16.99"
+    }
+  ],
+  "chinese": {
+    "item_name": "BRANDX 留言薄套装",
+    "item_highlights": "适合生日、婚礼与迎婴派对，用于宾客签到和留言纪念",
+    "bullets": [
+      {
+        "lead": "【保存祝福】",
+        "body": "为宾客提供集中签到与留言的位置，方便活动后翻阅纪念。"
+      },
+      {
+        "lead": "【多种场合】",
+        "body": "适合生日、婚礼和迎婴派对，按对应主题选择变体。"
+      },
+      {
+        "lead": "【完整套装】",
+        "body": "留言薄与配套用品集中准备，减少活动前分别采购的步骤。"
+      },
+      {
+        "lead": "【便于陈列】",
+        "body": "可放在签到桌或礼物桌上，让宾客容易看到并参与留言。"
+      },
+      {
+        "lead": "【规格确认】",
+        "body": "文档记录已确认的尺寸、重量、变体与售价，方便上架复核。"
+      }
+    ],
+    "keywords": [
+      "留言簿",
+      "签到簿",
+      "婚礼留言簿",
+      "生日留言簿",
+      "迎婴留言簿",
+      "宾客留言册",
+      "祝福留言册",
+      "庆典留言册",
+      "活动签到册",
+      "留言簿套装"
+    ]
+  },
+  "english": {
+    "category": "Home & Kitchen›Guestbooks",
+    "item_name": "BRANDX Guest Book Set",
+    "item_highlights": "For weddings, birthdays and baby showers; captures guest names and messages",
+    "bullets": [
+      "【KEEP THE MESSAGES】Give guests one clear place to sign their names and leave wishes that can be read again after the event.",
+      "【THREE OCCASIONS】Choose the Birthday, Wedding or Baby Shower variation to match the celebration.",
+      "【READY AS A SET】The coordinated guest book set reduces the need to source separate signing-table pieces.",
+      "【EASY TO DISPLAY】Place it on the welcome or gift table so guests can see it and add their message.",
+      "【CHECK BEFORE BUYING】Use the confirmed dimensions, weight, variation and price fields in this document for the final listing check."
+    ],
+    "keywords": [
+      "guest book",
+      "sign in book",
+      "wedding guest book",
+      "birthday guest book",
+      "baby shower guest book",
+      "guest signing book",
+      "message book",
+      "celebration book",
+      "event guestbook",
+      "guest book set"
+    ],
+    "backend_search_terms": [
+      "guestbook",
+      "signing book",
+      "celebration messages"
+    ],
+    "category_evidence": {
+      "marketplace": "UK",
+      "front_end_status": "not_checked",
+      "category_usage": "competitor_reference",
+      "seller_selection_status": "not_checked",
+      "product_fit": "not_checked",
+      "product_fit_reason": null,
+      "raw_evidence_ref": null,
+      "unresolved_conflict": null,
+      "observed_path": null,
+      "source_kind": "category_page",
+      "source_url": null,
+      "node_id": null,
+      "checked_at": null
+    },
+    "keyword_evidence": [
+      {"keyword": "guest book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "sign in book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "wedding guest book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "birthday guest book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "baby shower guest book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "guest signing book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "message book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "celebration book", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "event guestbook", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+      {"keyword": "guest book set", "source": "sellersprite", "marketplace": "UK", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+    ],
+    "keyword_shortfall": null
+  },
+  "limits": {
+    "search_terms_max_bytes": 249
+  }
+}

@@ -1,0 +1,8 @@
+interface:
+  display_name: "卖家精灵流量与Listing研究"
+  short_description: "卖家精灵关键词、竞品流量与Listing SEO决策"
+  brand_color: "#FF6B00"
+  default_prompt: "Use $sellersprite-skills to build a marketplace-specific, intent-filtered keyword evidence pool for Amazon product, competitor, Listing, or ad decisions."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,8 @@
+interface:
+  display_name: "亚马逊产品开发文档（简化版）"
+  short_description: "五段式、老板快速看懂的亚马逊产品开发文档"
+  brand_color: "#4C83FF"
+  default_prompt: "Use $amazon-product-development-doc-writer-lite 按五段式简化模板，根据当前对话中的产品资料写一份短、直白、证据边界清楚的亚马逊开发文档，并在需要时交付到飞书。"
+
+policy:
+  allow_implicit_invocation: true

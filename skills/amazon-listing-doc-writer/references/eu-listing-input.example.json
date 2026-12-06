@@ -1,0 +1,419 @@
+{
+  "template_id": "eu",
+  "document_title": "结婚周年纪念木盒—欧盟六国上架文档示例",
+  "marketplace": "欧盟",
+  "account": "欧盟——EU-ACCOUNT",
+  "dimensions_cm": "14 × 14 × 3.7",
+  "weight_g": "202",
+  "cost_cny": "10.00",
+  "lead_time": "10天",
+  "variants": [
+    {
+      "label": "变体一",
+      "chinese": "银婚25",
+      "de": "Silber 25",
+      "fr": "Argent 25",
+      "it": "Argento 25",
+      "es": "Plata 25",
+      "nl": "Zilver 25",
+      "be": "Zilver 25"
+    },
+    {
+      "label": "变体二",
+      "chinese": "金婚50",
+      "de": "Gold 50",
+      "fr": "Or 50",
+      "it": "Oro 50",
+      "es": "Oro 50",
+      "nl": "Goud 50",
+      "be": "Goud 50"
+    },
+    {
+      "label": "变体三",
+      "chinese": "钻石60",
+      "de": "Diamant 60",
+      "fr": "Diamant 60",
+      "it": "Diamante 60",
+      "es": "Diamante 60",
+      "nl": "Diamant 60",
+      "be": "Diamant 60"
+    }
+  ],
+  "prices": {
+    "de": "14.99",
+    "fr": "16.99",
+    "it": "17.99",
+    "es": "19.99",
+    "nl": "16.99",
+    "be": "16.99"
+  },
+  "chinese": {
+    "item_name": "BRANDX 结婚周年纪念木盒",
+    "item_highlights": "适合银婚、金婚和钻石婚，可收纳纪念卡片与小件礼物",
+    "bullets": [
+      "【纪念周年】按25、50或60周年选择对应变体，为夫妻共同经历留下纪念。",
+      "【木盒收纳】可集中保存贺卡、照片和小件纪念物，避免重要物品散落。",
+      "【适合赠礼】适合作为家人或朋友送给周年夫妻的纪念礼物。",
+      "【便于展示】方形木盒可放在书架、边柜或纪念角落中保存。",
+      "【规格明确】盒体尺寸约14 × 14 × 3.7厘米，重量约202克。"
+    ]
+  },
+  "locales": {
+    "de": {
+      "category": "Küche, Haushalt & Wohnen›Wohnaccessoires›Erinnerungsboxen",
+      "item_name": "BRANDX Erinnerungsbox zur Hochzeit",
+      "item_highlights": "Holzbox für Silber-, Gold- oder Diamanthochzeit; für Karten, Fotos und kleine Erinnerungen",
+      "bullets": [
+        "【JUBILÄUM BEWAHREN】Wählen Sie die Variante für 25, 50 oder 60 gemeinsame Jahre.",
+        "【ERINNERUNGEN SAMMELN】Die Holzbox hält Karten, Fotos und kleine Andenken an einem Ort zusammen.",
+        "【GESCHENKIDEE】Eine passende Aufmerksamkeit für Paare von Familie oder Freunden.",
+        "【DEKORATIV AUFBEWAHREN】Die quadratische Box passt auf Regal, Kommode oder Erinnerungstisch.",
+        "【GEPRÜFTE GRÖSSE】Die Box misst ca. 14 × 14 × 3,7 cm und wiegt ca. 202 g."
+      ],
+      "keywords": [
+        "erinnerungsbox hochzeit",
+        "geschenk zur silberhochzeit",
+        "holzbox hochzeit",
+        "andenkenbox ehepaar",
+        "geschenk goldene hochzeit",
+        "geschenk diamantene hochzeit",
+        "jubiläumsbox",
+        "hochzeitsjubiläum geschenk",
+        "souvenirbox holz",
+        "aufbewahrungsbox erinnerungen"
+      ],
+      "backend_search_terms": [
+        "hochzeitsjubiläum",
+        "andenken box"
+      ],
+      "category_evidence": {
+        "marketplace": "DE",
+        "front_end_status": "not_checked",
+        "category_usage": "competitor_reference",
+        "seller_selection_status": "not_checked",
+        "product_fit": "not_checked",
+        "product_fit_reason": null,
+        "raw_evidence_ref": null,
+        "unresolved_conflict": null,
+        "observed_path": null,
+        "source_kind": "category_page",
+        "source_url": null,
+        "node_id": null,
+        "checked_at": null
+      },
+      "keyword_evidence": [
+        {"keyword": "erinnerungsbox hochzeit", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "geschenk zur silberhochzeit", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "holzbox hochzeit", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "andenkenbox ehepaar", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "geschenk goldene hochzeit", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "geschenk diamantene hochzeit", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "jubiläumsbox", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "hochzeitsjubiläum geschenk", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "souvenirbox holz", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "aufbewahrungsbox erinnerungen", "source": "sellersprite", "marketplace": "DE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+      ],
+      "keyword_shortfall": null
+    },
+    "fr": {
+      "category": "Cuisine et Maison›Décoration›Boîtes à souvenirs",
+      "item_name": "BRANDX Boîte Souvenir Anniversaire de Mariage",
+      "item_highlights": "Boîte en bois pour noces d’argent, d’or ou de diamant; cartes, photos et petits souvenirs",
+      "bullets": [
+        "【CÉLÉBRER L’ANNIVERSAIRE】Choisissez la version pour 25, 50 ou 60 années de mariage.",
+        "【RANGER LES SOUVENIRS】La boîte réunit cartes, photos et petits objets dans un même endroit.",
+        "【IDÉE CADEAU】Une attention adaptée pour un couple, offerte par la famille ou des amis.",
+        "【FACILE À EXPOSER】La forme carrée trouve sa place sur une étagère ou une commode.",
+        "【DIMENSIONS CONFIRMÉES】La boîte mesure env. 14 × 14 × 3,7 cm et pèse env. 202 g."
+      ],
+      "keywords": [
+        "boîte souvenir mariage",
+        "cadeau noces d argent",
+        "boîte en bois mariage",
+        "coffret souvenir couple",
+        "cadeau noces d or",
+        "cadeau noces de diamant",
+        "boîte anniversaire mariage",
+        "cadeau anniversaire couple",
+        "coffret souvenirs mariage",
+        "boîte rangement souvenirs"
+      ],
+      "backend_search_terms": [
+        "anniversaire mariage",
+        "boite souvenirs"
+      ],
+      "category_evidence": {
+        "marketplace": "FR",
+        "front_end_status": "not_checked",
+        "category_usage": "competitor_reference",
+        "seller_selection_status": "not_checked",
+        "product_fit": "not_checked",
+        "product_fit_reason": null,
+        "raw_evidence_ref": null,
+        "unresolved_conflict": null,
+        "observed_path": null,
+        "source_kind": "category_page",
+        "source_url": null,
+        "node_id": null,
+        "checked_at": null
+      },
+      "keyword_evidence": [
+        {"keyword": "boîte souvenir mariage", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau noces d argent", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "boîte en bois mariage", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "coffret souvenir couple", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau noces d or", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau noces de diamant", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "boîte anniversaire mariage", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau anniversaire couple", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "coffret souvenirs mariage", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "boîte rangement souvenirs", "source": "sellersprite", "marketplace": "FR", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+      ],
+      "keyword_shortfall": null
+    },
+    "it": {
+      "category": "Casa e cucina›Decorazioni›Scatole dei ricordi",
+      "item_name": "BRANDX Scatola Ricordo Anniversario di Matrimonio",
+      "item_highlights": "In legno per nozze d’argento, d’oro o di diamante; conserva biglietti, foto e piccoli ricordi",
+      "bullets": [
+        "【ANNIVERSARIO DA RICORDARE】Scegli la variante per 25, 50 o 60 anni di matrimonio.",
+        "【RICORDI IN ORDINE】La scatola raccoglie biglietti, foto e piccoli oggetti in un solo posto.",
+        "【IDEA REGALO】Un pensiero adatto per una coppia, da parte di familiari o amici.",
+        "【FACILE DA ESPORRE】La forma quadrata si sistema su mensola, credenza o tavolo dei ricordi.",
+        "【MISURE CONFERMATE】La scatola misura circa 14 × 14 × 3,7 cm e pesa circa 202 g."
+      ],
+      "keywords": [
+        "scatola ricordi matrimonio",
+        "regalo nozze d argento",
+        "scatola legno matrimonio",
+        "scatola ricordo coppia",
+        "regalo nozze d oro",
+        "regalo nozze di diamante",
+        "scatola anniversario matrimonio",
+        "regalo anniversario coppia",
+        "cofanetto ricordi matrimonio",
+        "scatola portafoto ricordi"
+      ],
+      "backend_search_terms": [
+        "anniversario matrimonio",
+        "scatola ricordo"
+      ],
+      "category_evidence": {
+        "marketplace": "IT",
+        "front_end_status": "not_checked",
+        "category_usage": "competitor_reference",
+        "seller_selection_status": "not_checked",
+        "product_fit": "not_checked",
+        "product_fit_reason": null,
+        "raw_evidence_ref": null,
+        "unresolved_conflict": null,
+        "observed_path": null,
+        "source_kind": "category_page",
+        "source_url": null,
+        "node_id": null,
+        "checked_at": null
+      },
+      "keyword_evidence": [
+        {"keyword": "scatola ricordi matrimonio", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo nozze d argento", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "scatola legno matrimonio", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "scatola ricordo coppia", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo nozze d oro", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo nozze di diamante", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "scatola anniversario matrimonio", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo anniversario coppia", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cofanetto ricordi matrimonio", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "scatola portafoto ricordi", "source": "sellersprite", "marketplace": "IT", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+      ],
+      "keyword_shortfall": null
+    },
+    "es": {
+      "category": "Hogar y cocina›Decoración›Cajas de recuerdos",
+      "item_name": "BRANDX Caja Recuerdo Aniversario de Boda",
+      "item_highlights": "De madera para bodas de plata, oro o diamante; guarda tarjetas, fotos y pequeños recuerdos",
+      "bullets": [
+        "【CELEBRA EL ANIVERSARIO】Elige la variante para 25, 50 o 60 años de matrimonio.",
+        "【RECUERDOS REUNIDOS】La caja guarda tarjetas, fotos y objetos pequeños en un mismo lugar.",
+        "【IDEA DE REGALO】Un detalle apropiado para una pareja, de parte de familiares o amigos.",
+        "【FÁCIL DE EXPONER】Su forma cuadrada cabe en una estantería, cómoda o mesa de recuerdos.",
+        "【MEDIDAS CONFIRMADAS】La caja mide aprox. 14 × 14 × 3,7 cm y pesa aprox. 202 g."
+      ],
+      "keywords": [
+        "caja recuerdos boda",
+        "regalo bodas de plata",
+        "caja madera boda",
+        "caja recuerdo pareja",
+        "regalo bodas de oro",
+        "regalo bodas de diamante",
+        "caja aniversario boda",
+        "regalo aniversario pareja",
+        "caja recuerdos matrimonio",
+        "caja guardar recuerdos"
+      ],
+      "backend_search_terms": [
+        "aniversario boda",
+        "caja recuerdo"
+      ],
+      "category_evidence": {
+        "marketplace": "ES",
+        "front_end_status": "not_checked",
+        "category_usage": "competitor_reference",
+        "seller_selection_status": "not_checked",
+        "product_fit": "not_checked",
+        "product_fit_reason": null,
+        "raw_evidence_ref": null,
+        "unresolved_conflict": null,
+        "observed_path": null,
+        "source_kind": "category_page",
+        "source_url": null,
+        "node_id": null,
+        "checked_at": null
+      },
+      "keyword_evidence": [
+        {"keyword": "caja recuerdos boda", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo bodas de plata", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "caja madera boda", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "caja recuerdo pareja", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo bodas de oro", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo bodas de diamante", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "caja aniversario boda", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "regalo aniversario pareja", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "caja recuerdos matrimonio", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "caja guardar recuerdos", "source": "sellersprite", "marketplace": "ES", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+      ],
+      "keyword_shortfall": null
+    },
+    "nl": {
+      "category": "Wonen›Woonaccessoires›Herinneringsdozen",
+      "item_name": "BRANDX Herinneringsdoos Huwelijksjubileum",
+      "item_highlights": "Houten doos voor zilveren, gouden of diamanten huwelijk; voor kaarten, foto’s en kleine aandenkens",
+      "bullets": [
+        "【JUBILEUM BEWAREN】Kies de uitvoering voor 25, 50 of 60 jaar huwelijk.",
+        "【HERINNERINGEN BIJ ELKAAR】De houten doos bewaart kaarten, foto’s en kleine aandenkens op één plek.",
+        "【CADEAU-IDEE】Een passend geschenk voor een echtpaar van familie of vrienden.",
+        "【MOOI NEER TE ZETTEN】De vierkante doos past op een plank, kast of herinneringstafel.",
+        "【BEVESTIGD FORMAAT】De doos is ca. 14 × 14 × 3,7 cm en weegt ca. 202 g."
+      ],
+      "keywords": [
+        "herinneringsdoos huwelijk",
+        "cadeau zilveren huwelijk",
+        "houten doos huwelijk",
+        "herinneringskist echtpaar",
+        "cadeau gouden huwelijk",
+        "cadeau diamanten huwelijk",
+        "jubileumdoos huwelijk",
+        "huwelijksjubileum cadeau",
+        "houten herinneringsdoos",
+        "bewaardoos herinneringen"
+      ],
+      "backend_search_terms": [
+        "huwelijksjubileum",
+        "aandenken doos"
+      ],
+      "category_evidence": {
+        "marketplace": "NL",
+        "front_end_status": "not_checked",
+        "category_usage": "competitor_reference",
+        "seller_selection_status": "not_checked",
+        "product_fit": "not_checked",
+        "product_fit_reason": null,
+        "raw_evidence_ref": null,
+        "unresolved_conflict": null,
+        "observed_path": null,
+        "source_kind": "category_page",
+        "source_url": null,
+        "node_id": null,
+        "checked_at": null
+      },
+      "keyword_evidence": [
+        {"keyword": "herinneringsdoos huwelijk", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau zilveren huwelijk", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "houten doos huwelijk", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "herinneringskist echtpaar", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau gouden huwelijk", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau diamanten huwelijk", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "jubileumdoos huwelijk", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "huwelijksjubileum cadeau", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "houten herinneringsdoos", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "bewaardoos herinneringen", "source": "sellersprite", "marketplace": "NL", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+      ],
+      "keyword_shortfall": null
+    },
+    "be": {
+      "category": "Wonen›Woonaccessoires›Herinneringsdozen",
+      "item_name": "BRANDX Herinneringsdoos voor Huwelijksjubileum",
+      "item_highlights": "Houten doos voor zilveren, gouden of diamanten huwelijk; bewaart kaarten, foto’s en kleine aandenkens",
+      "bullets": [
+        "【JUBILEUM BEWAREN】Kies de uitvoering voor 25, 50 of 60 jaar huwelijk.",
+        "【HERINNERINGEN SAMEN】De houten doos houdt kaarten, foto’s en kleine aandenkens bij elkaar.",
+        "【GESCHENK VOOR EEN KOPPEL】Een gepast cadeau van familie of vrienden.",
+        "【EENVOUDIG TE PLAATSEN】De vierkante doos past op een plank, kast of herinneringstafel.",
+        "【BEVESTIGDE AFMETINGEN】De doos is ca. 14 × 14 × 3,7 cm en weegt ca. 202 g."
+      ],
+      "keywords": [
+        "herinneringsdoos huwelijk",
+        "cadeau zilveren huwelijk",
+        "houten doos huwelijk",
+        "herinneringskist echtpaar",
+        "cadeau gouden huwelijk",
+        "cadeau diamanten huwelijk",
+        "jubileumdoos huwelijk",
+        "huwelijksjubileum cadeau",
+        "houten herinneringsdoos",
+        "bewaardoos herinneringen"
+      ],
+      "backend_search_terms": [
+        "huwelijksjubileum",
+        "aandenken doos"
+      ],
+      "category_evidence": {
+        "marketplace": "BE",
+        "front_end_status": "not_checked",
+        "category_usage": "competitor_reference",
+        "seller_selection_status": "not_checked",
+        "product_fit": "not_checked",
+        "product_fit_reason": null,
+        "raw_evidence_ref": null,
+        "unresolved_conflict": null,
+        "observed_path": null,
+        "source_kind": "category_page",
+        "source_url": null,
+        "node_id": null,
+        "checked_at": null
+      },
+      "keyword_evidence": [
+        {"keyword": "herinneringsdoos huwelijk", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau zilveren huwelijk", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "houten doos huwelijk", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "herinneringskist echtpaar", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau gouden huwelijk", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "cadeau diamanten huwelijk", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "jubileumdoos huwelijk", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "huwelijksjubileum cadeau", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "houten herinneringsdoos", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null},
+        {"keyword": "bewaardoos herinneringen", "source": "sellersprite", "marketplace": "BE", "relevance": "direct", "data_period": null, "searches": null, "source_ref": null, "checked_at": null}
+      ],
+      "keyword_shortfall": null
+    }
+  },
+  "limits": {
+    "de": {
+      "search_terms_max_bytes": 249
+    },
+    "fr": {
+      "search_terms_max_bytes": 249
+    },
+    "it": {
+      "search_terms_max_bytes": 249
+    },
+    "es": {
+      "search_terms_max_bytes": 249
+    },
+    "nl": {
+      "search_terms_max_bytes": 249
+    },
+    "be": {
+      "search_terms_max_bytes": 249
+    }
+  }
+}

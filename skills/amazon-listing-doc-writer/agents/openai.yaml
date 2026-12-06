@@ -1,0 +1,8 @@
+interface:
+  display_name: "Amazon 上架文档写作"
+  short_description: "按公司模板制作或局部修改英国、欧盟及美国 Amazon 上架文档"
+  brand_color: "#935AF6"
+  default_prompt: "Use $amazon-listing-doc-writer to create or edit the requested UK, EU, or US listing document in the company template, preserving verified facts and limiting changes to the requested scope."
+
+policy:
+  allow_implicit_invocation: true

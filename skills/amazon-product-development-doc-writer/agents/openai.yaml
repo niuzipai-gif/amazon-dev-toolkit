@@ -1,0 +1,4 @@
+interface:
+  display_name: "亚马逊产品开发文档"
+  short_description: "按手改飞书基准调研、验证并发布完整开发文档"
+  default_prompt: "Use $amazon-product-development-doc-writer 根据当前对话中的产品图、竞品ASIN和利润图，严格按最新手改飞书基准的七章结构及长度区间完成并发布。"

@@ -140,7 +140,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 #### 利润计算器标准操作流程（ego + 卖家精灵，每次都按这个顺序做）
 
 1. 先跑 `ego-browser skill` 读使用指南。Windows 下脚本写成 UTF-8 的 `.mjs` 文件，用 `ego-browser nodejs -e "await import('file:///C:/.../task.mjs')"` 执行；路径全用正斜杠，放纯 ASCII 目录。
-2. 用 `taskSpace("<任务名>", {profileId:"Profile 4"})` 建独立空间（固定用“励”账号），`page.goto("https://cn.sellersprite.com/v3/calculator/index?marketId=1", {waitUntil:"domcontentloaded"})` 打开计算器，确认站点是美国、模式是 FBA。
+2. 用「励 砂」资料建独立空间：先 `await profiles()` 按名字找到它的 id（不同电脑编号不同，例如某台机器上是 `Profile 2`），再 `taskSpace("<任务名>", {profileId:"<该 id>"})`；`page.goto("https://cn.sellersprite.com/v3/calculator/index?marketId=1", {waitUntil:"domcontentloaded"})` 打开计算器，确认站点是美国、模式是 FBA。计算器不需要登录，页头显示「未登录」照常使用。
 3. 用 `page.snapshot()` / `page.evaluate()` 读表单结构；类目选「办公用品」（佣金约 15%），别用默认类目。
 4. Vue 输入框必须用原生 setter 触发 `input` + `change` + `blur`，不能直接赋值，否则联动不刷新。
 5. **先填包装尺寸和重量并触发 blur，让头程和 FBA 自动算出来**；再填采购价；站内广告、站内促销、站外促销一律填 0。不要手填或倒推头程凑利率。
@@ -151,7 +151,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 
 做不到时的处理：
 
-- 计算器打不开或没登录 → 停下来报告，不要用估算利率或旧截图顶替。
+- 计算器打不开（`.calculator-main` 加载不出来）→ 停下来报告，不要用估算利率或旧截图顶替。
 - 头程/FBA 没自动算出来 → 回去检查尺寸重量是否真正触发 blur，不要手填凑数。
 - 净利率怎么调都不在 35%–45% → 报告价格和成本，等用户定，不要自己改采购价。
 

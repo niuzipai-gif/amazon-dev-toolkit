@@ -69,20 +69,19 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.text)
 
-    def test_shipping_and_dual_profit_table_gate_are_explicit(self):
+    def test_minimal_profit_and_tidy_supplier_sections_are_explicit(self):
         for phrase in (
-            "运输方式",
-            "计费重量",
-            "<300g",
-            "测款运输方式：空运",
-            "空运利润表",
-            "铁路利润表",
-            "头程/运费",
+            "PROFIT_SECTION_MINIMAL_V3",
+            "利润率：<X%>　定价：$<价格>　采购价：¥<金额>",
+            ".calculator-main",
+            "35%–45%",
+            "旧口径（空运/铁路双利润表",
+            "SUPPLIER_SECTION_TIDY_V3",
+            "单独一行可点击链接",
         ):
             self.assertIn(phrase, self.text)
-        self.assertIn("两张独立利润表", self.text)
-        self.assertIn("不能只给铁路表", self.text)
-
+        for retired in ("测款运输方式：空运", "两张独立利润表", "两个数字都保留"):
+            self.assertNotIn(retired, self.text)
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):
         for phrase in (
             "MY_LIBRARY_DELIVERY_V1",

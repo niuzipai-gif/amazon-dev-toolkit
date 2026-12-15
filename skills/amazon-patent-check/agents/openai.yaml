@@ -1,0 +1,4 @@
+interface:
+  display_name: "亚马逊专利排查"
+  short_description: "美国站外观专利与商标侵权风险快速初筛（免费工具 + ego）"
+  default_prompt: "用免费工具和 ego 浏览器，排查这个 Amazon 美国站产品的外观专利与商标侵权风险"

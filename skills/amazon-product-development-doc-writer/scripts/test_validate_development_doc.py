@@ -112,11 +112,12 @@ class DevelopmentDocValidatorTests(unittest.TestCase):
 
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):
         for phrase in (
-            "MY_LIBRARY_DELIVERY_V1",
-            "--parent-position my_library",
+            "MY_LIBRARY_DELIVERY_V3",
+            "--parent-token",
+            "wiki +node-list --space-id my_library",
             "wiki +node-get",
             "parent_node_token",
-            "不得先在默认 Drive 根目录",
+            "产品开发工作记录",
         ):
             self.assertIn(phrase, SKILL_TEXT)
 

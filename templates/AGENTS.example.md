@@ -17,9 +17,27 @@
 - 开发文档：amazon-product-development-doc-writer-lite（默认），需要完整档案时用 amazon-product-development-doc-writer
 - 上架文档：amazon-listing-doc-writer + sellersprite-skills
 - 竞品快查：amazon-clp-market-research
+- 专利/商标排查（立项前门禁）：amazon-patent-check
+- 1688 找供应商与采购车核算成本：alibaba-1688-sourcing-cost
 
 ## 硬规则
 - 付费查询前，先列出查询对象数量和预计消耗，等我确认。不购买、不充值、不改店铺设置、不输入账号密码。
 - 缺失的数据不补 0；不同口径的数据不混算；写入后要独立回读核对。
 - 结论先行，用人话写；不要只给 NO_GO，要给出差异化办法。
 - 一次授权就一口气做完；只有在需要我做决定时才停下来问。
+
+## 浏览器：默认走 ego
+- 打开网页、登录站点、抓页面、填表，默认用 ego lite（`ego-browser` CLI 脚本），不用桌面鼠标键盘模拟。
+- 固定用 ego 里 <资料名> 这个已登录的资料；先 `await profiles()` 按名字查 id，不同电脑编号不同。和其他 agent 共用同一个资料时，任务空间各自新建，不复用对方的空间。
+- 页面全白或打不开时，彻底退出并重启 ego lite，不改代理设置。ego 确实不可用时才换其他浏览器后端，并说明原因。
+
+## 文档归档
+- 开发文档和上架文档统一放到飞书「我的文档库」下的 <工作记录分组名> 父页面里。
+- 父页面 token 每次动态解析（`lark-cli wiki +node-list --space-id my_library --as user`，按标题精确匹配），不要写死；创建用 `docs +create --parent-token <token>`，创建后用 `wiki +node-get` 回读 `parent_node_token`。
+
+## 多个 agent 共用一套项目入口
+WorkBuddy、Codex、豆包等工具共用同一套项目级文件，不要各起一套。每个项目目录根部放四个文件：
+- `00_开工必读.md`：项目入口，写定位、阅读顺序、产出放哪里。新对话第一件事先读它。
+- `AGENTS.md`：硬规则（站点、合规、保密、付费确认）。
+- `.workbuddy/memory/MEMORY.md`：项目长期记忆。
+- `进度锚点.md`：跨对话接力：当前在做什么、下一步是什么。收尾时回填。

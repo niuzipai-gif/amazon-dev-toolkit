@@ -12,9 +12,11 @@ skills/                       # 可直接安装的 Agent Skill（SKILL.md 格式
   sellersprite-skills/                    卖家精灵关键词与流量决策（各文档 Skill 共用的选词规则）
   amazon-review-evidence-analysis/        评论证据采样、聚类、产品与 Listing 问题分层
   amazon-clp-market-research/             关联商品 /clp 竞品快查
-  amazon-product-development-doc-writer-lite/  简化版开发文档（五段式，默认）
+  amazon-product-development-doc-writer-lite/  简化版开发文档（六段式含专利排查，默认）
   amazon-product-development-doc-writer/       完整版开发文档（七章）
   amazon-listing-doc-writer/              上架文档（英国/欧盟 Word 模板路由，逐国类目门禁）
+  amazon-patent-check/                    美国站专利/商标零成本排查（Google Patents + USPTO + WIPO，风险三级）
+  alibaba-1688-sourcing-cost/             1688 找供应商 + 采购车实价核成本（算完清空采购车）
 docs/                         # 方法手册（给人读的）
   01-选品方法手册.md
   02-关键词到ASIN四层漏斗.md
@@ -22,6 +24,8 @@ docs/                         # 方法手册（给人读的）
   04-货源打样与合规.md
   05-做图与定价要点.md
   06-与Agent协作规则.md
+playbooks/
+  3d-print-modeling/          # Codex 主导的 3D 打印结构件建模方案（cad/build123d + DFM + 运动扫掠验证）
 templates/
   AGENTS.example.md           # 放进 Agent 长期记忆的规则模板
   竞品监控表-结构与维护规则.md
@@ -44,7 +48,14 @@ templates/
 
 把 `skills/*` 复制到 `~/.codex/skills/` 或 `~/.claude/skills/`。
 
+## 更新记录
+
+- **2026-12-16**：入职美国站以来的更新。新增 `amazon-patent-check`、`alibaba-1688-sourcing-cost` 两个 Skill 和 3D 打印建模方案。简化版开发文档改成六段式：新增专利排查门禁，加了篇幅基准（约 2,300 字符），ASIN 一律写成可点击链接，竞品主图只用 Amazon 官方图。三个文档 Skill 的飞书归档统一改为 V3（「产品开发工作记录」父页面、动态解析 token）。`AGENTS.example.md` 新增 ego 浏览器默认规则和多 agent 共用的项目入口。
+
 ## 换公司或换站点时要改的地方
+
+- 文档归档：Skill 里的父页面标题「产品开发工作记录」改成你的分组名，`<COMPETITOR_MONITOR_URL>`、`<OWN_MONITOR_URL>` 换成你的监控表链接。
+- ego 资料：`<PROFILE_ID>` 用 `await profiles()` 按名字查到的 id；`<EGO_WORK_DIR>` 换成你的纯 ASCII 脚本目录。
 
 - `amazon-listing-doc-writer`：`<UK_TEMPLATE_URL>`、`<EU_TEMPLATE_URL>`、`<US_TEMPLATE_URL>` 换成你的模板；`UK-ACCOUNT` / `EU-ACCOUNT` 换成店铺账号名；如果用自己的 Word 母版，要替换 `assets/sample-*-listing-template.docx`，并同步更新 `scripts/docx_template.py` 里的 SHA-256 和段落数。
 - `amazon-product-development-doc-writer`：`<DEV_DOC_BENCHMARK_URL>` 换成你认可的样板文档。
@@ -57,7 +68,7 @@ templates/
 cd skills/amazon-listing-doc-writer/scripts; python -m unittest discover -p "test_*.py"
 ```
 
-每个带 `scripts/` 的 Skill 都可以这样跑。当前全部通过：listing 96 项、开发文档 10 项、简化版 7 项、评论分析 12 项。
+每个带 `scripts/` 的 Skill 都可以这样跑。当前全部通过：listing 96 项、开发文档 10 项、简化版 8 项、评论分析 12 项。
 
 ## 配合使用的第三方资源（不在本仓库内）
 

@@ -69,26 +69,24 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.text)
 
-    def test_minimal_profit_and_tidy_supplier_sections_are_explicit(self):
-        for phrase in (
-            "PROFIT_SECTION_MINIMAL_V3",
-            "利润率：<X%>　定价：$<价格>　采购价：¥<金额>",
-            ".calculator-main",
-            "35%–45%",
-            "旧口径（空运/铁路双利润表",
-            "SUPPLIER_SECTION_TIDY_V3",
-            "单独一行可点击链接",
-        ):
+    def test_compact_profit_calculator(self):
+        for phrase in ("不放利润表", "整段只有两个 block", "截图只截计算器区域", "先填包装尺寸和重量", "利润计算器截图："):
             self.assertIn(phrase, self.text)
-        for retired in ("测款运输方式：空运", "两张独立利润表", "两个数字都保留"):
-            self.assertNotIn(retired, self.text)
+
+    def test_compact_keyword_trends(self):
+        self.assertIn("关键词｜<站点> 月搜索量（数据期、来源）｜高销量源 ASIN｜使用位置｜亚马逊同比｜Google 同比｜Pinterest 同比", self.text)
+        self.assertIn("本期四周均值 / 去年同期四周均值", self.text)
+        self.assertIn("基期为零", self.text)
+        self.assertNotIn("四列关键词表", self.text)
+        self.assertIn("站外缺数不阻断交付", self.text)
+
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):
         for phrase in (
-            "MY_LIBRARY_DELIVERY_V1",
-            "--parent-position my_library",
+            "MY_LIBRARY_DELIVERY_V3",
+            "--parent-token <「产品开发工作记录」node_token>",
             "wiki +node-get",
             "parent_node_token",
-            "不得先创建在默认 Drive 根目录",
+            "不建在根节点",
         ):
             self.assertIn(phrase, self.text)
 

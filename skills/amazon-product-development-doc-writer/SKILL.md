@@ -29,12 +29,16 @@ Read [references/development-doc-contract.md](references/development-doc-contrac
 
 **REQUIRED SUB-SKILLS:** Use `sellersprite-skills` for Amazon evidence and `lark-doc` for Feishu delivery. Use `documents:documents` only when a local DOCX is requested or required as backup.
 
-## 文档库交付位置（MY_LIBRARY_DELIVERY_V1）
+## 文档库交付位置（MY_LIBRARY_DELIVERY_V3，2026-12-14 改）
 
-- 新建开发文档必须直接创建到用户的“我的文档库”（个人 Wiki `my_library`）根节点；不得先在默认 Drive 根目录、临时位置或其他知识库创建后再让用户手动转移。
-- 创建前以 user 身份解析 `my_library` 的真实 `space_id`，仅用于本次回读比对，不得硬编码用户专属数字。创建时必须显式使用 `lark-cli docs +create --as user --parent-position my_library`。
-- 默认不根据同名上架文档、历史目录或推测自动嵌套。只有用户明确指定父 Wiki 节点时才改用该父级；已有文档修订必须原地完成，不得复制、重建或移动。
-- 创建后用 `docs +fetch` 回读正文，再用 `lark-cli wiki +node-get --as user --node-token <docx_token> --obj-type docx` 验证：`space_id` 等于本次解析的“我的文档库”，默认根节点的 `parent_node_token` 为空且标题精确匹配。位置创建或回读失败时停止报告，不得退回到默认 Drive 根目录。
+用户 2026-12-14 明确的新归档习惯：**这台电脑产出的所有开发文档和上架文档统一归到「产品开发工作记录」父页面下，不放在 my_library 根节点，也不再放旧公司的工作记录分组**（旧 V1 根节点、V2 旧公司分组都已作废）。上架文档同分组，规则见 `amazon-listing-doc-writer` 的 V3。
+
+- 新建开发文档必须创建到用户“我的文档库”（个人 Wiki `my_library`）里的 **「产品开发工作记录」父页面**下，作为它的子节点；不得建在 my_library 根节点、默认 Drive 根目录、旧公司分组或其他知识库，也不得让用户手动转移。
+- 父页面 token 每次创建前动态解析，不硬编码：`lark-cli wiki +node-list --space-id my_library --as user`，从返回节点里按标题精确匹配 `产品开发工作记录` 取其 `node_token`。同名节点多于一个时，取 `space_id` 为当前 my_library 的那个，并在回读时报告用了哪个。
+- 创建命令用父 token：`lark-cli docs +create --as user --parent-token <父页面node_token>`，不要再带 `--parent-position my_library`（两者互斥）。创建前仍以 user 身份解析 `my_library` 的真实 `space_id` 用于回读校验，但不得把 `space_id` 或父页面 token 硬编码进 skill。
+- 未经用户明确指定别的父页面，一律用「产品开发工作记录」；用户明确给出另一个父 Wiki 节点时才用该节点，并在回读时按用户指定的父级验收。
+- 已有文档的定点修改只原地更新；本规则不要求把历史文档批量搬迁，除非用户在本次任务里明确要求归位。需要归位时用 `lark-cli wiki +move --as user --node-token <node_token> --target-parent-token <父页面node_token>`（移动只改位置不动正文）。
+- 创建后除正文回读外，必须用 `lark-cli wiki +node-get --as user --node-token <docx_token> --obj-type docx` 回读位置：`space_id` 必须等于本次解析的 my_library 真实 `space_id`，`parent_node_token` 必须等于本次解析的「产品开发工作记录」`node_token`（或用户明确指定的父节点），标题必须精确匹配。创建或位置回读失败时停止报告，不得退回到根节点或旧公司分组。
 
 ## Existing-document keyword edits
 
@@ -76,8 +80,8 @@ Read [references/input-contract.md](references/input-contract.md) for source pri
 python scripts/validate_development_doc.py <draft.md|html|xml|docx> --marketplace US
 ```
 
-9. 对新文档，直接用 `docs +create --as user --parent-position my_library` 发布到“我的文档库”根节点；除非用户明确指定父 Wiki 节点，不得先建到别处再移动。既有文档按用户指定原地修订。回读整篇正文和 Wiki 位置，验证目标国家行、七章、内嵌竞品块、ASIN、链接、四组决策表、图片位置、3,205–4,807 字符门槛以及 `my_library` 的 `space_id`/父级。
+9. 对新文档，先用 `wiki +node-list --space-id my_library` 动态解析「产品开发工作记录」父节点 token，再用 `docs +create --as user --parent-token <父节点token>` 发布到该父页面下（MY_LIBRARY_DELIVERY_V3，不是根节点、不是旧公司分组）；除非用户明确指定别的父 Wiki 节点。既有文档按用户指定原地修订。回读整篇正文和 Wiki 位置，验证目标国家行、七章、内嵌竞品块、ASIN、链接、四组决策表、图片位置、3,205–4,807 字符门槛，以及 `space_id` 与 `parent_node_token` 等于本次解析的 my_library / 父节点（不是根节点空值）。
 
 ## Completion gate
 
-Do not claim completion until the validator passes, Feishu readback proves the final blocks and length exist, and the Wiki readback for any new document proves it is in “我的文档库”. Keep research scratch files, source dumps, and QA notes outside the development document.
+Do not claim completion until the validator passes, Feishu readback proves the final blocks and length exist, and the Wiki readback for any new document proves it is under the「产品开发工作记录」parent node in “我的文档库”（`parent_node_token` 非空且等于本次解析的父节点 token，MY_LIBRARY_DELIVERY_V3）. Keep research scratch files, source dumps, and QA notes outside the development document.

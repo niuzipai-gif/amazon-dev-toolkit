@@ -5,11 +5,11 @@
 Windows PowerShell 5.1 下**不要直接传多行脚本**——写 UTF-8 的 `.mjs` 文件，再执行：
 
 ```bash
-ego-browser nodejs -e "await import('file:///<EGO_WORK_DIR>/patent/task.mjs')"
+ego-browser nodejs -e "await import('file:///{{你的脚本工作目录}}/ego/patent/task.mjs')"
 ```
 
-- 路径全用正斜杠，脚本放纯 ASCII 路径（如 `<EGO_WORK_DIR>/patent/`）。
-- 登录态统一用已登录的 ego 资料 `<PROFILE_ID>`（先 `await profiles()` 按名字查 id）：`taskSpace(name, { profileId: PROFILE_ID })`。
+- 路径全用正斜杠，脚本放纯 ASCII 路径（如 `{{你的脚本工作目录}}\ego\patent\`）。
+- 登录态统一用 `{{你的ego档案ID}}`（{{你的ego账号名}}）：`taskSpace(name, { profileId: "{{你的ego档案ID}}" })`。
 - 接入已存在的 Space 用 `taskSpace(<spaceId>)`。
 - **结束必须 `task.finish({ keep: [] })`**，否则占资源。
 
@@ -20,7 +20,7 @@ ego-browser nodejs -e "await import('file:///<EGO_WORK_DIR>/patent/task.mjs')"
 用途：Step 2，按多组关键词拿到 D 开头专利号和命中数。
 
 ```js
-const task = await taskSpace("专利排查-<产品名>", { profileId: PROFILE_ID });
+const task = await taskSpace("专利排查-<产品名>", { profileId: "{{你的ego档案ID}}" });
 const page = task.page("p1");
 const queries = ['<主体词>', '<用途词>', '<组合词>', '<同义词>'];
 
@@ -75,7 +75,7 @@ for (const num of nums) {
 用途：Step 4。商标站点可渲染，但输入框 selector 每次可能变，先看快照再操作。
 
 ```js
-const task = await taskSpace("商标与WIPO", { profileId: PROFILE_ID });
+const task = await taskSpace("商标与WIPO", { profileId: "{{你的ego档案ID}}" });
 
 // --- 商标：USPTO tmsearch ---
 const p1 = task.page("p1");
@@ -108,7 +108,7 @@ console.log((await p2.snapshot({ scope: 'full_page' })).slice(0, 5000));
 用途：辅助拿产品名和视觉近似商品。**拿到的是商品图，不是专利登记**，必须回模板 A/B 查登记。
 
 ```js
-const task = await taskSpace("以图搜图", { profileId: PROFILE_ID });
+const task = await taskSpace("以图搜图", { profileId: "{{你的ego档案ID}}" });
 const page = task.page("p1");
 
 // 第一步：百度识图上传本地图，拿公网 URL

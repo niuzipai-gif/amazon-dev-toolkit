@@ -83,7 +83,7 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):
         for phrase in (
             "MY_LIBRARY_DELIVERY_V3",
-            "--parent-token <「产品开发工作记录」node_token>",
+            "--parent-token <「{{你的飞书归档分组名}}」node_token>",
             "wiki +node-get",
             "parent_node_token",
             "不建在根节点",

@@ -16,8 +16,11 @@ skills/                       # 可直接安装的 Agent Skill（SKILL.md 格式
   amazon-product-development-doc-writer/       完整版开发文档（七章）
   amazon-listing-doc-writer/              上架文档（英国/欧盟 Word 模板路由，逐国类目门禁）
   amazon-patent-check/                    美国站专利/商标零成本排查（Google Patents + USPTO + WIPO，风险三级）
-  alibaba-1688-sourcing-cost/             1688 找供应商 + 采购车实价核成本（算完清空采购车）
+  alibaba-1688-sourcing-cost/             1688 找供应商 + 采购车实价核成本（算完清空采购车）+ 供应商沟通话术
+  erp-dev-product-fill/                   把定稿的开发/上架文档逐字段填进公司 ERP（示例结构，需按自己公司 ERP 定制）
 docs/                         # 方法手册（给人读的）
+  SETUP_FOR_TEAM.md           # ★ 新同事配置指引：{{占位符}} 对照表、账号登录、Skill 串联
+  CHANGELOG.md                # 入职美国站以来的 Skill 更新明细
   01-选品方法手册.md
   02-关键词到ASIN四层漏斗.md
   03-开发文档与上架文档.md
@@ -50,13 +53,12 @@ templates/
 
 ## 更新记录
 
+- **2026-12-18**：Skill 里需要个人填写的值统一改成 `{{占位符}}`，按 `docs/SETUP_FOR_TEAM.md` 替换即可，同事可以直接拿去用。新增 `erp-dev-product-fill`（ERP 表单填写，先探查自己岗位的 ERP 再定制，备注非必写）。1688 Skill 新增供应商沟通话术，以及「每家供应商逐 SKU 配图并嵌进表格」规则。简化版开发文档的利润段要附供应商实报价截图。AGENTS 模板新增供应商沟通偏好。
 - **2026-12-16**：入职美国站以来的更新。新增 `amazon-patent-check`、`alibaba-1688-sourcing-cost` 两个 Skill 和 3D 打印建模方案。简化版开发文档改成六段式：新增专利排查门禁，加了篇幅基准（约 2,300 字符），ASIN 一律写成可点击链接，竞品主图只用 Amazon 官方图。三个文档 Skill 的飞书归档统一改为 V3（「产品开发工作记录」父页面、动态解析 token）。`AGENTS.example.md` 新增 ego 浏览器默认规则和多 agent 共用的项目入口。
 
 ## 换公司或换站点时要改的地方
 
-- 文档归档：Skill 里的父页面标题「产品开发工作记录」改成你的分组名，`<COMPETITOR_MONITOR_URL>`、`<OWN_MONITOR_URL>` 换成你的监控表链接。
-- ego 资料：`<PROFILE_ID>` 用 `await profiles()` 按名字查到的 id；`<EGO_WORK_DIR>` 换成你的纯 ASCII 脚本目录。
-
+- 先读 [`docs/SETUP_FOR_TEAM.md`](docs/SETUP_FOR_TEAM.md)：把 Skill 里所有 `{{...}}` 换成自己的值（ego 资料 ID、脚本目录、飞书归档分组名、监控表链接、公司 ERP 地址等），在飞书建好归档分组页，再用自己的账号登录各站点。
 - `amazon-listing-doc-writer`：`<UK_TEMPLATE_URL>`、`<EU_TEMPLATE_URL>`、`<US_TEMPLATE_URL>` 换成你的模板；`UK-ACCOUNT` / `EU-ACCOUNT` 换成店铺账号名；如果用自己的 Word 母版，要替换 `assets/sample-*-listing-template.docx`，并同步更新 `scripts/docx_template.py` 里的 SHA-256 和段落数。
 - `amazon-product-development-doc-writer`：`<DEV_DOC_BENCHMARK_URL>` 换成你认可的样板文档。
 - 文档写入默认用飞书 `lark-cli`；公司用企业微信或钉钉的，把写入和回读步骤换成对应工具。

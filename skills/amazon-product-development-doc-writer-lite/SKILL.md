@@ -30,7 +30,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 
 ## 篇幅与字数基准（GOLDEN_SAMPLE_V1，硬约束）
 
-用户认可的定稿标杆 = 用户在飞书里认可的一篇定稿开发文档（2026-12-10 版）。新建或重写开发文档必须对齐这份的**字数和段落结构**，写成长篇研报就是不合格。
+用户认可的定稿标杆 = 飞书《{{示例产品名}}-开发文档》（2026-12-10 版）。新建或重写开发文档必须对齐这份的**字数和段落结构**，写成长篇研报就是不合格。
 
 ### 全文字数
 
@@ -59,21 +59,21 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 ## 文档命名与配对
 
 - 开发文档标题固定为 `<简短产品名>-开发文档`；不在标题里加入站点、状态、规格、研究阶段或“待事实确认”等说明。
-- 同一产品的上架文档标题固定为 `<同一简短产品名>-上架文档`。`<简短产品名>` 必须与开发文档完全一致；例如 `麻将骰子托盘套装-开发文档` 对应 `麻将骰子托盘套装-上架文档`。
+- 同一产品的上架文档标题固定为 `<同一简短产品名>-上架文档`。`<简短产品名>` 必须与开发文档完全一致；例如 `{{示例产品}}-开发文档` 对应 `{{示例产品}}-上架文档`。
 - 命名取舍以用户文档库里已存在的同类标题为准，优先删掉冗余限定词，而不是另造长标题。
 
 ## 文档库交付位置（MY_LIBRARY_DELIVERY_V3，2026-12-14 改）
 
-用户 2026-12-14 明确的新归档习惯：**这台电脑产出的所有开发文档统一归到「产品开发工作记录」父页面下，不放在 my_library 根节点**（旧 V2 用上一家公司的工作记录分组，已作废，改用新分组）。**上架文档同样归这个新分组**，规则见 `amazon-listing-doc-writer` 的 MY_LIBRARY_DELIVERY_V3——两个 skill 现在都指向同一个「产品开发工作记录」父页面。
+用户 2026-12-14 明确的新归档习惯：**这台电脑产出的所有开发文档统一归到「{{你的飞书归档分组名}}」父页面下，不放在 my_library 根节点**（旧 V2 用「{{你的旧飞书分组名}}」已作废，改用新分组）。**上架文档同样归这个新分组**，规则见 `amazon-listing-doc-writer` 的 MY_LIBRARY_DELIVERY_V3——两个 skill 现在都指向同一个「{{你的飞书归档分组名}}」父页面。
 
-- 新建开发文档必须创建到用户“我的文档库”（个人 Wiki `my_library`）里的 **「产品开发工作记录」父页面**下，作为它的子节点；不得建在 my_library 根节点、默认 Drive 根目录或其他知识库，也不得让用户手动转移。
-- 父页面 token 每次创建前动态解析，不硬编码：`lark-cli wiki +node-list --space-id my_library --as user`，从返回节点里按标题精确匹配 `产品开发工作记录` 取其 `node_token`。同名节点多于一个时，取 `space_id` 为当前 my_library 的那个，并在回读时报告用了哪个。
+- 新建开发文档必须创建到用户“我的文档库”（个人 Wiki `my_library`）里的 **「{{你的飞书归档分组名}}」父页面**下，作为它的子节点；不得建在 my_library 根节点、默认 Drive 根目录或其他知识库，也不得让用户手动转移。
+- 父页面 token 每次创建前动态解析，不硬编码：`lark-cli wiki +node-list --space-id my_library --as user`，从返回节点里按标题精确匹配 `{{你的飞书归档分组名}}` 取其 `node_token`。同名节点多于一个时，取 `space_id` 为当前 my_library 的那个，并在回读时报告用了哪个。
 - 创建命令用 father token：`lark-cli docs +create --as user --parent-token <父页面node_token>`，不要再带 `--parent-position my_library`（两者互斥）。创建前仍以 user 身份解析 `my_library` 的真实 `space_id` 用于回读校验，但不得把 `space_id` 或父页面 token 硬编码进 skill。
-- 未经用户明确指定别的父页面，一律用「产品开发工作记录」；用户明确给出另一个父 Wiki 节点时才用该节点，并在回读时按用户指定的父级验收。
+- 未经用户明确指定别的父页面，一律用「{{你的飞书归档分组名}}」；用户明确给出另一个父 Wiki 节点时才用该节点，并在回读时按用户指定的父级验收。
 - 已有文档的定点修改只原地更新；本规则不要求把历史文档批量搬迁，除非用户在本次任务里明确要求归位。
-- 创建后除正文回读外，必须用 `lark-cli wiki +node-get --as user --node-token <docx_token> --obj-type docx` 回读位置：`space_id` 必须等于本次解析的 my_library 真实 `space_id`，`parent_node_token` 必须等于本次解析的「产品开发工作记录」`node_token`（或用户明确指定的父节点），标题必须精确匹配。创建或位置回读失败时停止报告，不得退回到根节点或默认 Drive 根目录。
+- 创建后除正文回读外，必须用 `lark-cli wiki +node-get --as user --node-token <docx_token> --obj-type docx` 回读位置：`space_id` 必须等于本次解析的 my_library 真实 `space_id`，`parent_node_token` 必须等于本次解析的「{{你的飞书归档分组名}}」`node_token`（或用户明确指定的父节点），标题必须精确匹配。创建或位置回读失败时停止报告，不得退回到根节点或默认 Drive 根目录。
 
-- 分组页（父页面）开头必须有一段说明，格式对齐上一个工作记录分组页（用户 2026-12-14 明确要求）：正文首句「这里汇总本公司的产品开发工作资料。每个产品以开发文档为主页面，上架文档、组装文档及相关站点资料收在对应产品下，按工作记录时间从早到晚排列。」，下一行「常用表格：」附 [同类精铺公司产品监测表](<COMPETITOR_MONITOR_URL>)　[自家产品监控表（美国站）](<OWN_MONITOR_URL>)。新分组建好即写入（用 `docs +update --command append --doc-format markdown --content -` 经 stdin 传，`@file` 路径会被 CLI 拒绝）；已有分组说明不要覆盖，只在缺说明时补。
+- 分组页（父页面）开头必须有一段说明，格式对齐「{{你的旧飞书分组名}}」（用户 2026-12-14 明确要求）：正文首句「这里汇总{{你的公司名}}的产品开发工作资料。每个产品以开发文档为主页面，上架文档、组装文档及相关站点资料收在对应产品下，按工作记录时间从早到晚排列。」，下一行「常用表格：」附 [同类精铺公司产品监测表](https://{{你的飞书租户域名}}/wiki/{{你的同类监测表wiki_token}})　[{{你的公司名}}产品监控表（美国站）](https://{{你的飞书租户域名}}/wiki/{{你的美国站监测表wiki_token}})。新分组建好即写入（用 `docs +update --command append --doc-format markdown --content -` 经 stdin 传，`@file` 路径会被 CLI 拒绝）；已有分组说明不要覆盖，只在缺说明时补。
 
 ## 首屏版式（FIRST_SCREEN_TEMPLATE_V2，硬约束）
 
@@ -142,6 +142,9 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 
 竞品评论不能成为本品事实；本品声明仍须由已确认的产品事实、测试或品牌确认支持。评论只能帮助形成样品测试项或停止条件，不能替代利润、合规/IP、同形态竞争或正式开发判断。
 
+## 利润分析的供应商实报价截图（用户 2026-12-18）
+
+利润计算器截图后紧接 1–2 张最重要的 1688 旺旺定价确认原图。优先展示产品主体、主要加工费的报价，例如 3D 打印克价、套价及换料计费。辅助包装和说明书价格影响较小时留在供应商段，不占利润截图位置。优先选金额影响大、已明确数量及费用范围的报价。保留店名、问价规格、数量、商家回复和时间。图注写明含税、运费及尚未确认的项目。优先使用本批数量的最新有效报价。克价尚未核出总价时注明待核，不当作实报。利润段允许为此增加图片块，检查项也按此例外执行。
 ## IP_CHECK_GATE_V1（立项前硬门禁）
 
 专利/侵权排查是**立项前必过的一道门**，位置在竞品拆解完成、开发文档定稿之前。用户 2026-12-10 明确要求把它加进开发文档流程。
@@ -155,7 +158,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 
 ### 工具路由（默认免费，付费先确认）
 
-1. **默认走 `amazon-patent-check` skill**：用 Google Patents（外观 + 状态核实）、USPTO tmsearch（商标）、WIPO 外观库（交叉验证），ego 已登录资料执行，零成本。产品白底主图优先，无图则关键词检索并注明"可能漏召回"。
+1. **默认走 `amazon-patent-check` skill**：用 Google Patents（外观 + 状态核实）、USPTO tmsearch（商标）、WIPO 外观库（交叉验证），ego {{你的ego账号名}}执行，零成本。产品白底主图优先，无图则关键词检索并注明"可能漏召回"。
 2. **付费工具要用户确认**：LinkFox 睿观（外观/实用新型/文字商标/图形商标，25+国家）更准，但任何付费查询前先列出查询数量和预计积分/费用，等用户确认才执行。默认不用。
 3. 需要正式 FTO 或法律意见时，明确告知本流程只是初筛，需找专利代理人。
 
@@ -210,7 +213,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 #### 利润计算器标准操作流程（ego + 卖家精灵，每次都按这个顺序做）
 
 1. 先跑 `ego-browser skill` 读使用指南。Windows 下脚本写成 UTF-8 的 `.mjs` 文件，用 `ego-browser nodejs -e "await import('file:///C:/.../task.mjs')"` 执行；路径全用正斜杠，放纯 ASCII 目录。
-2. 用 `taskSpace("<任务名>", {profileId:"<PROFILE_ID>"})` 建独立空间（`<PROFILE_ID>` = 先 `await profiles()` 按名字找到已登录卖家精灵的资料 id，不同电脑编号不同），`page.goto("https://cn.sellersprite.com/v3/calculator/index?marketId=1", {waitUntil:"domcontentloaded"})` 打开计算器，确认站点是美国、模式是 FBA。计算器不需要登录，页头显示「未登录」照常使用；只在 `.calculator-main` 加载不出来时停下报告。
+2. 用 `taskSpace("<任务名>", {profileId:"{{你的ego档案ID}}"})` 建独立空间（固定用"{{你的ego账号名}}"账号），`page.goto("https://cn.sellersprite.com/v3/calculator/index?marketId=1", {waitUntil:"domcontentloaded"})` 打开计算器，确认站点是美国、模式是 FBA。计算器不需要登录，页头显示「未登录」照常使用；只在 `.calculator-main` 加载不出来时停下报告。
 3. 用 `page.snapshot()` / `page.evaluate()` 读表单结构；类目选「办公用品」（佣金约 15%），别用默认类目。
 4. Vue 输入框必须用原生 setter 触发 `input` + `change` + `blur`，不能直接赋值，否则联动不刷新。
 5. **先填包装尺寸和重量并触发 blur，让头程和 FBA 自动算出来**；再填采购价；站内广告、站内促销、站外促销一律填 0。不要手填或倒推头程凑利率。
@@ -266,7 +269,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 
 ## 飞书排版与资源
 
-默认新建一篇位于“我的文档库 → 产品开发工作记录”父页面下的文档（见 MY_LIBRARY_DELIVERY_V3，不建在根节点），原调研页只读，不覆盖原文。沿用用户认可的简洁美化：
+默认新建一篇位于“我的文档库 → {{你的飞书归档分组名}}”父页面下的文档（见 MY_LIBRARY_DELIVERY_V3，不建在根节点），原调研页只读，不覆盖原文。沿用用户认可的简洁美化：
 
 - 蓝色 callout 放站点、数据口径和来源。
 - 红色 callout 只强调当前已发现且会改变判断的图片错误、成本冲突等具体问题，不放通用“不通过就停止”或验收流程。
@@ -289,7 +292,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 - [ ] 已过 IP_CHECK_GATE_V1：立项前用过 `amazon-patent-check`（免费工具为主，付费先确认），「四、专利与侵权排查」有 🟢/🟡/🔴 结论 + `排查项｜结论｜证据` 三列表（外观/商标各一行，证据含官方状态与检索日期）；🔴 高风险项目没有写"可做"。
 - [ ] 专利结论只按官方页状态判定，没把第三方 risk_level/相似度当成侵权结论，没把"未查到"写成"无风险"。
 - [ ] 每个结论旁边都有对应数据、页面、图片或明确的“待验证”。
-- [ ] “三、利润分析”只有两个 block：一行 `利润率：X%　定价：$Y　采购价：¥Z` + 一张计算器局部截图；没有任何说明文字、利润表或运输/重量/来源注释。
+- [ ] “三、利润分析”默认两个 block：一行 `利润率：X%　定价：$Y　采购价：¥Z` + 一张计算器局部截图；没有任何说明文字、利润表或运输/重量/来源注释。
 - [ ] 利润截图只截计算器区域，不含网页导航和标签页；是按包装尺寸重量自动算出头程/FBA、广告填 0% 后的结果，净利率在 35%–45%。
 - [ ] “六、供应商链接”只列真实确认供应商，无“备选/候选/同图备选”；每条严格是「约15字说明 → 链接独占一行 → 图片 → 图注」四行，无重复链接、重复图或大段说明。
 - [ ] 回读关键词表七列，原四列后依次为“亚马逊同比｜Google 同比｜Pinterest 同比”，趋势短值可追溯，缺失不补零；所有入选词都已走完 `SellerSprite MCP → SIF → 已登录 Chrome 卖家精灵` 的路由，并保留具体正搜索量。
@@ -299,5 +302,5 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
 - [ ] 图片、表格、链接和飞书美化格式都已保留并读回确认。
 - [ ] 竞品表每一行有 ASIN 的“竞品主图”单元格均是“官方主图在上、同一 ASIN 的 Amazon 直达链接在下”，没有空白图格或仅在相邻列出现的 ASIN 链接；供应商图没有混入竞品槽位；组合款主图同时展示全部组件；A+ 图是具体使用场景且已标注 AI/实拍状态。
 - [ ] 已按用户模板最新 revision 写入并整篇回读，未覆盖模板或原调研页。
-- [ ] 新建文档已通过 `my_library` 位置回读：创建时显式用 `--parent-token <「产品开发工作记录」node_token>`（不是 `--parent-position my_library`），Wiki `space_id` 与本次解析结果一致，`parent_node_token` 等于本次解析的「产品开发工作记录」node_token（或用户明确指定的父节点），不是根节点空值（MY_LIBRARY_DELIVERY_V3）。
+- [ ] 新建文档已通过 `my_library` 位置回读：创建时显式用 `--parent-token <「{{你的飞书归档分组名}}」node_token>`（不是 `--parent-position my_library`），Wiki `space_id` 与本次解析结果一致，`parent_node_token` 等于本次解析的「{{你的飞书归档分组名}}」node_token（或用户明确指定的父节点），不是根节点空值（MY_LIBRARY_DELIVERY_V3）。
 - [ ] 原调研文档没有被覆盖，未确认的供应商信息没有被补猜。

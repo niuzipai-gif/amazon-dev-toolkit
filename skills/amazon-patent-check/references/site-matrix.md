@@ -1,4 +1,4 @@
-# 站点实测矩阵（2026-12，本机 + ego 登录态实测）
+# 站点实测矩阵（2026-12，本机 + ego {{你的ego账号名}}实测）
 
 ## 主力站点（进主流程）
 
@@ -35,6 +35,6 @@
 
 - Windows 下必须写 UTF-8 `.mjs` 文件再 `await import('file://...')`，不要直接传多行脚本。路径用正斜杠。
 - 结束必须 `task.finish({ keep: [] })` 关闭 Space，否则占资源。
-- 登录态统一用已登录的 ego 资料 `<PROFILE_ID>`（先 `await profiles()` 按名字查 id）；用 `taskSpace(name, { profileId: PROFILE_ID })` 建独立 Space。
+- 登录态统一用 `{{你的ego档案ID}}`（{{你的ego账号名}}）；用 `taskSpace(name, { profileId: "{{你的ego档案ID}}" })` 建独立 Space。
 - 专利图 base64 直接塞工具参数会被截断；需要传图时先压到极小或走公网 URL。
 - 截图核对排版时用 Chrome 无头，PDF 用 `--print-to-pdf`。

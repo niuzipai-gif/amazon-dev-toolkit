@@ -1,8 +1,7 @@
-// 用法：改 OFFER_ID 后放到 <EGO_WORK_DIR>/<任务名>-<日期>/ 执行
-// ego-browser nodejs -e "await import('file:///<EGO_WORK_DIR>/<任务名>/01-open-offer.mjs')"
+// 用法：改 OFFER_ID 后放到 {{你的脚本工作目录}}/ego/<任务名>-<日期>/ 执行
+// ego-browser nodejs -e "await import('file:///{{你的脚本工作目录}}/ego/<任务名>/01-open-offer.mjs')"
 const OFFER_ID = "<offerId>";
-const PROFILE_ID = "<PROFILE_ID>"; // 先 await profiles() 按名字找到已登录 1688 的资料 id
-const task = await taskSpace("<任务名>", { profileId: PROFILE_ID });
+const task = await taskSpace("<任务名>", { profileId: "{{你的ego档案ID}}" });
 const p = task.page("p1");
 await p.goto(`https://detail.1688.com/offer/${OFFER_ID}.html`, { timeout: 90000 });
 await p.waitForLoadState();

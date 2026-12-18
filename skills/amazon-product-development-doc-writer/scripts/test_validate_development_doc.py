@@ -117,7 +117,6 @@ class DevelopmentDocValidatorTests(unittest.TestCase):
             "wiki +node-list --space-id my_library",
             "wiki +node-get",
             "parent_node_token",
-            "产品开发工作记录",
         ):
             self.assertIn(phrase, SKILL_TEXT)
 

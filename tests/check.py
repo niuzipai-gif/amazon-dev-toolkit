@@ -1,4 +1,4 @@
-"""Offline checks. Run with Python, lxml, PyYAML and Node installed."""
+"""公用版离线检查。 Run with Python, lxml, PyYAML and Node installed."""
 from pathlib import Path
 import json
 import os

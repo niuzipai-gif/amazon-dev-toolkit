@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+# 公用版的本地配置、虚拟环境和练习输出
 *.local.json
 .venv/
 training-output/

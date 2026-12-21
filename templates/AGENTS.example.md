@@ -1,4 +1,4 @@
-# AGENTS.md 模板：亚马逊产品开发助手
+# AGENTS.md 模板：亚马逊产品开发助手（公用版）
 
 > 复制到工作目录，或粘贴进 WorkBuddy / 豆包 / Codex / Claude Code 的长期记忆里，再把 `<>` 里的内容换成实际信息。
 

@@ -1,13 +1,14 @@
 // 用法：改 KEYWORD（中文直接写，不要 URL 编码）后放到 ego 工作目录执行
 const KEYWORD = "<中文关键词>";
-const task = await taskSpace("<任务名>");
+const task = await useTaskSpace("<任务名>");
 const p = task.page("p1");
 await p.goto("https://s.1688.com/selloffer/offer_search.htm", { timeout: 90000 });
 await p.fill("input#alisearch-input", KEYWORD);
 const readback = await p.evaluate(() => document.querySelector("input#alisearch-input")?.value || "");
 console.log("回读确认:", readback, "| 中文正确:", readback === KEYWORD);
+if (readback !== KEYWORD) throw new Error("中文搜索词回读不一致");
 await p.keyboard.press("Enter");
-await p.waitForTimeout(4500); // 实测 2.5s 抓到 0 个卡片，4s 后才有结果，留足余量
+await p.waitForSelector('a[href*="detail.1688.com/offer/"]', {timeout: 15000});
 const cards = await p.evaluate(() => {
   const out = [], seen = new Set();
   for (const a of [...document.querySelectorAll('a[href*="detail.1688.com/offer/"]')]) {

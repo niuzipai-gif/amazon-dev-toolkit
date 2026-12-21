@@ -1,0 +1,77 @@
+{
+  "marketplace": "US",
+  "data_month": "2026-11",
+  "recent_window_days": 90,
+  "items": [
+    {
+      "cluster_id": "training",
+      "asin": "mock1",
+      "parent_asin": "A",
+      "source_id": "A",
+      "units": 120,
+      "available_days": 45,
+      "same_form": true,
+      "is_variant": false
+    },
+    {
+      "cluster_id": "training",
+      "asin": "mock2",
+      "parent_asin": "A",
+      "source_id": "A",
+      "units": 120,
+      "available_days": 45,
+      "same_form": true,
+      "is_variant": true
+    },
+    {
+      "cluster_id": "training",
+      "asin": "mock3",
+      "parent_asin": "B",
+      "source_id": "B",
+      "units": 80,
+      "available_days": 58,
+      "same_form": true,
+      "is_variant": false
+    },
+    {
+      "cluster_id": "training",
+      "asin": "mock4",
+      "parent_asin": "C",
+      "source_id": "C",
+      "units": 60,
+      "available_days": 32,
+      "same_form": true,
+      "is_variant": false
+    },
+    {
+      "cluster_id": "training",
+      "asin": "mock5",
+      "parent_asin": "D",
+      "source_id": "D",
+      "units": 450,
+      "available_days": 365,
+      "same_form": true,
+      "is_variant": false
+    },
+    {
+      "cluster_id": "training",
+      "asin": "mock6",
+      "parent_asin": "E",
+      "source_id": "E",
+      "units": null,
+      "available_days": 25,
+      "same_form": true,
+      "is_variant": false
+    },
+    {
+      "cluster_id": "training",
+      "asin": "mock7",
+      "parent_asin": "F",
+      "source_id": "F",
+      "units": 150,
+      "available_days": 35,
+      "same_form": false,
+      "is_variant": false
+    }
+  ]
+}

@@ -5,19 +5,20 @@
 ## 一、按 Skill 干活
 
 1. 先读 [`skills/README.md`](skills/README.md)，按任务选 Skill，再完整读该 Skill 的 `SKILL.md`。`SKILL.md` 里引用的 `references/`、`scripts/` 用到时再读。
-2. Skill 里的 `{{你的...}}` 是使用者自己的配置（ego 资料 ID、脚本目录、飞书分组名、ERP 地址等）。还没替换的，先问使用者要值，或者让他按 [`docs/setup/新同事配置指引.md`](docs/setup/新同事配置指引.md) 配好，不要自己编。`{{示例...}}` 只是写法示例，按实际产品替换。
+2. 先按 docs/setup/新同事配置指引.md 读取项目外置配置，默认 training 离线。缺项不用示例代填。仅在正式任务的本地临时副本解析变量。
 3. 方法背景看 [`docs/methods/`](docs/methods/)，只在 Skill 没写清楚时参考；两者冲突以 `SKILL.md` 为准。
 
 ### Skill 路由
 
 | 任务 | Skill |
 |---|---|
+| 培训、跨阶段和续接 | `amazon-dev-workflow` |
 | 找选品方向、新品簇 | `new-product-cluster-selection` + `sellersprite-skills` |
 | 关键词、流量、竞品数据 | `sellersprite-skills` |
 | 差评痛点 | `amazon-review-evidence-analysis` |
 | 关联商品竞品快查 | `amazon-clp-market-research` |
 | 专利、商标排查（立项前必做） | `amazon-patent-check` |
-| 1688 找供应商、算真实成本、代写供应商消息 | `alibaba-1688-sourcing-cost` |
+| 1688 找供应商、核报价与每套成本、代写供应商消息 | `alibaba-1688-sourcing-cost` |
 | 开发文档 | `amazon-product-development-doc-writer-lite`（默认）；要完整档案时用 `amazon-product-development-doc-writer` |
 | 上架文档 | `amazon-listing-doc-writer` |
 | 把定稿文档填进公司 ERP | `erp-dev-product-fill`（先打开 ERP 看清岗位和字段再用） |
@@ -25,7 +26,7 @@
 ### 硬规则（所有 Skill 通用）
 
 - 付费查询前，先列出查询数量和预计消耗，等使用者确认。
-- 不下单、不付款、不充值、不改店铺设置、不输入账号密码，只用使用者已登录的会话。
+- 不操作采购车、不下单、不付款、不充值、不改店铺设置、不输入账号密码，只用使用者已登录的会话。
 - 缺失的数据不补 0，不同来源和口径的数据不混算，写入后回读核对。
 - 公司内部数据（销量、成本、供应商、后台截图）不上传外部服务，也不写进这个公开仓库。
 

@@ -136,7 +136,7 @@ This illustrates the schema, not reusable live proof. Replace every sample with 
   constitute SellerSprite confirmation. SIF may discover leads; confirm them in
   SellerSprite before counting them toward the normal final selection.
 - A monthly value of 1 or less is trace evidence, not a qualified quantitative display term. It may remain a separately labelled research hypothesis or truthful product wording; do not pad the formal selection with it. Values above this threshold still require intent evidence and do not establish scale or ad priority.
-- Use `SellerSprite MCP → 已登录 Chrome 卖家精灵` for confirmation. Reuse the
+- Use `SellerSprite MCP → 已登录 ego 卖家精灵` for confirmation. Reuse the
   authenticated session; check support and retry a transient error at most once.
   If at least eight relevant SellerSprite-confirmed phrases exist, select the
   strongest 8–15 and do not replace them with Google Trends terms.

@@ -11,21 +11,26 @@
 - 公司在售类目：<…>；已做过或已淘汰的品：<…>（不再推荐）。
 - 文档写到：<飞书/企业微信文档/腾讯文档 的目录>；模板链接：<…>。
 
+## 执行前先看模式
+
+按当前项目规则读取项目根的 toolkit.local.json。默认 training。缺配置、模式无效或用户要求演练时，只用题给资料和本地文件，禁用网页、外部接口、付费、消息和线上写入。缺证据标待核，不能假装已查或交付定稿。下文在线步骤仅供明确选择 business 的正式任务。个人配置只用于解析环境，不代表授权。收费先列数量和预计消耗等确认，不碰采购车、不外传内部资料。浏览器按项目规则使用本人已有登录态，遇验证即停。
+
 ## Skill 路由
+- 培训和整条流程用 amazon-dev-workflow
 - 选品方向：new-product-cluster-selection + sellersprite-skills
 - 评论痛点：amazon-review-evidence-analysis
 - 开发文档：amazon-product-development-doc-writer-lite（默认），需要完整档案时用 amazon-product-development-doc-writer
 - 上架文档：amazon-listing-doc-writer + sellersprite-skills
 - 竞品快查：amazon-clp-market-research
 - 专利/商标排查（立项前门禁）：amazon-patent-check
-- 1688 找供应商与采购车核算成本：alibaba-1688-sourcing-cost
+- 1688 找供应商与只读报价核算成本：alibaba-1688-sourcing-cost
 - 定稿后填公司 ERP：erp-dev-product-fill（先用自己的账号打开 ERP 看岗位和字段，再定制）
 
 ## 硬规则
 - 付费查询前，先列出查询对象数量和预计消耗，等我确认。不购买、不充值、不改店铺设置、不输入账号密码。
 - 缺失的数据不补 0；不同口径的数据不混算；写入后要独立回读核对。
 - 结论先行，用人话写；不要只给 NO_GO，要给出差异化办法。
-- 一次授权就一口气做完；只有在需要我做决定时才停下来问。
+- 写入前核对对象和权限。ERP 只预览已指定字段，明确确认差异后才保存。
 
 ## 浏览器：默认走 ego
 - 打开网页、登录站点、抓页面、填表，默认用 ego lite（`ego-browser` CLI 脚本），不用桌面鼠标键盘模拟。

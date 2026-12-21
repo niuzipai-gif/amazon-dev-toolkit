@@ -1,11 +1,19 @@
 ---
 name: amazon-product-development-doc-writer
-description: Use when creating, rebuilding, revising, or publishing an Amazon product development document, 选品开发文档, 产品开发报告, 竞品开发分析, or when the user says 老样子做开发文档, 按模板做开发文档, or 开发文档到飞书.
+description: "用于明确要求完整七章开发档案、深度调研记录或更新已有完整版飞书开发文档。普通简版开发文档交给 amazon-product-development-doc-writer-lite。"
 ---
 
 # Amazon Product Development Doc Writer
 
+## 执行前先看模式
+
+按当前项目规则读取项目根的 toolkit.local.json。默认 training。缺配置、模式无效或用户要求演练时，只用题给资料和本地文件，禁用网页、外部接口、付费、消息和线上写入。缺证据标待核，不能假装已查或交付定稿。下文在线步骤仅供明确选择 business 的正式任务。个人配置只用于解析环境，不代表授权。收费先列数量和预计消耗等确认，不碰采购车、不外传内部资料。浏览器按项目规则使用本人已有登录态，遇验证即停。
+
 Produce an evidence-backed product decision document that matches the user's latest hand-edited Feishu standard. It is a complete development record, not a one-page executive summary and not a generic market report.
+
+## 立项前复核
+
+按 amazon-patent-check 核目标站点、外观与商标。在第五章引用结论与证据，不增设章节。高风险停止或改设计，未覆盖、检索受阻或状态未核标证据不足，禁止定稿放行。第六章区分无广告基线与经营情景，按实际站点、类目、包装和可卖价测算。
 
 ## Non-negotiable living standard
 

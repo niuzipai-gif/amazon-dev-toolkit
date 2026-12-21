@@ -1,0 +1,24 @@
+{
+  "mode": "training",
+  "marketplace": "US",
+  "deliveryPostalCode": "10001",
+  "egoProfileName": "",
+  "egoProfileId": "",
+  "workDir": "",
+  "feishuGroup": "",
+  "feishuDomain": "",
+  "listingTemplates": {
+    "US": "",
+    "UK": "",
+    "EU": ""
+  },
+  "developmentBenchmark": "",
+  "erpBaseUrl": "",
+  "role": "",
+  "company": "",
+  "pricing": {
+    "currency": "USD",
+    "adRate": null,
+    "targetMargin": null
+  }
+}

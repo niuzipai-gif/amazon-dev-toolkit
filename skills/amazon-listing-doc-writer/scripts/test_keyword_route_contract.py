@@ -11,7 +11,7 @@ class KeywordRouteContractTests(unittest.TestCase):
         cls.text = SKILL_PATH.read_text(encoding="utf-8")
 
     def test_sellersprite_confirmation_and_conditional_trends_rule_are_explicit(self):
-        self.assertIn("SellerSprite MCP → 已登录 Chrome 卖家精灵", self.text)
+        self.assertIn("SellerSprite MCP → 已登录 ego 卖家精灵", self.text)
         self.assertIn("KEYWORD_SELECTION_8_15_V1", self.text)
         self.assertIn("SIF is discovery-only", self.text)
         self.assertIn("high-selling", self.text)

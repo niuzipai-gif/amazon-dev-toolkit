@@ -5,6 +5,10 @@ description: Analyze Amazon reviews for a specified marketplace, ASIN, variant, 
 
 # Amazon Review Evidence Analysis
 
+## 执行前先看模式
+
+按当前项目规则读取项目根的 toolkit.local.json。默认 training。缺配置、模式无效或用户要求演练时，只用题给资料和本地文件，禁用网页、外部接口、付费、消息和线上写入。缺证据标待核，不能假装已查或交付定稿。下文在线步骤仅供明确选择 business 的正式任务。个人配置只用于解析环境，不代表授权。收费先列数量和预计消耗等确认，不碰采购车、不外传内部资料。浏览器按项目规则使用本人已有登录态，遇验证即停。
+
 Use this skill to turn a bounded Amazon review set into review-level evidence,
 overlapping themes, and testable product or Listing actions. It is a local
 workflow: it does not require WorkBuddy or any other paid service.

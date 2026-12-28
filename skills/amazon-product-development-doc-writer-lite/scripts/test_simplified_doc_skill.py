@@ -83,13 +83,13 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         self.assertIn("站外缺数不阻断交付", self.text)
 
     def test_operations_feedback_blank_template_is_explicit(self):
-        for phrase in ("OPERATIONS_FEEDBACK_V1", "模块｜填写项｜运营填写", "每个小点单独一行", "不用勾选框", "商品 ASIN 链接", "广告花费 / 广告销售额 / ACOS（$ / $ / %，注明统计周期）", "运营策略描述（重点，自由写）", "美工的事不写进表", "卖家精灵能看到的数据不写", "没变写", "没有写", "省时间填法", "固定选项预置", "{{运营1}} / {{运营2}} / {{运营3}} / {{运营4}} / {{运营5}}", "改款 / 配件 / 包装 / 质量 / 降本 / 无", "加大 / 维持 / 补货 / 清货 / 停售"):
+        for phrase in ("OPERATIONS_FEEDBACK_V2", "嵌入飞书电子表格", "<sheet type=\"blank\"/>", "模块｜填写项｜运营填写", "每个小点单独一行", "不用勾选框", "商品 ASIN 链接", "广告花费（$）", "广告销售额（$）", "ACOS（自动算，不用填）", "运营策略描述（重点，自由写）", "美工的事不写进表", "卖家精灵能看到的数据不写", "没变写", "没有写", "省时间填法", "固定选项预置", "+dropdown-set", "+filter-create", "A1:C12", "多选", "{{运营1}} / {{运营2}} / {{运营3}} / {{运营4}} / {{运营5}}", "改款 / 配件 / 包装 / 质量 / 降本 / 无", "加大 / 维持 / 补货 / 清货 / 停售"):
             self.assertIn(phrase, self.text)
 
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):
         for phrase in (
             "MY_LIBRARY_DELIVERY_V3",
-            "--parent-token <「{{你的飞书归档分组名}}」node_token>",
+            "--parent-token <「灰蚂蚁产品开发工作记录」node_token>",
             "wiki +node-get",
             "parent_node_token",
             "不建在根节点",

@@ -151,7 +151,7 @@ def check_all(content, rep):
         H1_EXPECT[3]: {"p", "table", "img", "grid"},
         H1_EXPECT[4]: {"table", "p"},
         H1_EXPECT[5]: {"p", "img", "grid"},
-        H1_EXPECT[6]: {"p", "table"},
+        H1_EXPECT[6]: {"p", "sheet"},
     }
     for name, blocks_ in sections.items():
         bad = sorted({b.tag for b in blocks_ if b.tag not in allowed.get(name, set())})
@@ -344,58 +344,82 @@ def check_all(content, rep):
     s7 = sec(H1_EXPECT[6])
     if rep.check(len(s7) > 0, "S7a", "缺少「七、运营策略」段（交接后由运营填写的反馈区）"):
         t7s = [b for b in s7 if b.tag == "table"]
-        if rep.check(len(t7s) == 1, "S7b", f"「七、运营策略」应有且仅有 1 张运营填写表，当前 {len(t7s)} 张"):
-            raw7 = table_header(t7s[0])
-            hdr7 = [norm(x) for x in raw7]
-            rep.check(len(hdr7) == 3 and hdr7[0] == "模块" and hdr7[1] == "填写项" and hdr7[2] == "运营填写", "S7c",
-                      f"运营表须为 3 列：模块｜填写项｜运营填写，当前：{raw7}")
-            rows7 = table_rows(t7s[0])
-            rep.check(5 <= len(rows7) <= 8, "S7d", f"运营表应有 5–8 行（精简、每个小点单独一行），当前 {len(rows7)} 行")
-            bad7 = []
-            modules7 = []
-            items7 = []
-            detail_p = 0
-            for i, tr in enumerate(rows7, 1):
-                tds = tr.findall("./td")
-                if len(tds) != 3:
-                    bad7.append(f"第{i}行不是3格")
-                    continue
-                c0, c1 = text_of(tds[0]).strip(), text_of(tds[1]).strip()
-                modules7.append(c0)
-                items7.append(c1)
-                ps2 = tds[2].findall("./p")
-                if not c0 or not c1:
-                    bad7.append(f"第{i}行模块或填写项为空")
-                elif len(ps2) < 1:
-                    bad7.append(f"第{i}行没有给运营留空")
-                elif "☐" in text_of(tds[2]):
-                    bad7.append(f"第{i}行含勾选框，应改成空白格直接填")
-                if "运营策略描述" in c1:
-                    detail_p = len(ps2)
-            rep.check(not bad7, "S7e", f"运营表每行须是「模块｜填写项｜留空格」，且不能用勾选框：{bad7[:4]}")
-            missing7 = [k for k in S7_REQUIRED if not any(k in m for m in modules7)]
-            rep.check(not missing7, "S7f", f"运营表缺少固定模块：{missing7}（须含 基础信息/广告投放/运营策略/竞品应对/开发需求/下一步计划）")
-            missing_items = [k for k in S7_REQUIRED_ITEMS if not any(k in m for m in items7)]
-            rep.check(not missing_items, "S7g", f"运营表缺少单独填写项：{missing_items}（每个小点须单独一行、单独留空）")
-            rep.check(detail_p >= 8, "S7h", f"「运营策略描述」行须留大块空白（至少 8 个段落），当前 {detail_p} 段")
-            s7_text = text_of(t7s[0])
-            found_forbid = [k for k in S7_FORBIDDEN if k in s7_text]
-            rep.check(not found_forbid, "S7i", f"运营表不要放卖家精灵能看的数据项：{found_forbid}")
-            found_design = [k for k in S7_FORBIDDEN_DESIGN if k in s7_text]
-            rep.check(not found_design, "S7j", f"运营表不要放美工执行的项（标题/主图/五点/A+/视频）：{found_design}")
-            owner_cell = ""
-            for tr in rows7:
-                tds = tr.findall("./td")
-                if len(tds) == 3 and "运营负责人" in text_of(tds[1]):
-                    owner_cell = text_of(tds[2]).strip()
-                    break
-            owner_opts = [x.strip() for x in owner_cell.split("/") if x.strip()]
-            fixed_ok = (
-                len(owner_opts) >= 2
-                and "改款 / 配件 / 包装 / 质量 / 降本 / 无" in s7_text
-                and "加大 / 维持 / 补货 / 清货 / 停售" in s7_text
-            )
-            rep.check(fixed_ok, "S7k", "运营表须预置固定选项：运营负责人名单（用 / 分隔）、开发需求选项、下一步方向选项，运营删掉不用的即可")
+        sh7s = [b for b in s7 if b.tag == "sheet"]
+        rep.check(not t7s, "S7b", "「七、运营策略」不要再用文档静态表格；改用嵌入飞书电子表格（真实下拉 + 表头筛选）")
+        if rep.check(len(sh7s) == 1, "S7c", f"「七、运营策略」应有且仅有 1 张嵌入飞书电子表格，当前 {len(sh7s)} 张"):
+            sh = sh7s[0]
+            token = (sh.attrib.get("token") or "").strip()
+            sid = (sh.attrib.get("sheet-id") or sh.attrib.get("sheet_id") or "").strip()
+            rep.check(bool(token and sid), "S7d", "嵌入电子表格块缺少 token 或 sheet-id，无法定位表格")
+        desc7 = "".join(text_of(b) for b in s7 if b.tag == "p")
+        rep.check("运营填写" in desc7, "S7e", "第七段缺少一句运营填写说明")
+        rep.check("下拉" in desc7 and "ACOS" in desc7, "S7f",
+                  "第七段说明句要写清：负责人/开发需求/下一步点单元格下拉选，ACOS 自动算")
+        found_forbid7 = [k for k in S7_FORBIDDEN if k in desc7]
+        rep.check(not found_forbid7, "S7g", f"第七段不要放卖家精灵能看的数据项：{found_forbid7}")
+        found_design7 = [k for k in S7_FORBIDDEN_DESIGN if k in desc7]
+        rep.check(not found_design7, "S7h", f"第七段不要放美工执行的项（标题/主图/五点/A+/视频）：{found_design7}")
+        rep.check("☐" not in desc7, "S7i", "第七段不要用勾选框")
+
+
+def check_sheet_live(token, sheet_id, rep):
+    """读取嵌入电子表格，校验真实下拉、ACOS 公式与筛选器（仅 --doc 在线校验时调用）。"""
+    def run_cli(args):
+        p = subprocess.run(["lark-cli", "sheets"] + args, capture_output=True, text=True, encoding="utf-8")
+        if p.returncode != 0:
+            return None
+        try:
+            return json.loads(p.stdout)
+        except Exception:
+            return None
+
+    res = run_cli(["+cells-get", "--spreadsheet-token", token, "--sheet-id", sheet_id,
+                   "--range", "A1:C12", "--include", "formula"])
+    if not res or not res.get("ok"):
+        rep.warn("S7L", "无法读取嵌入电子表格内容（跳过在线校验）")
+        return
+    try:
+        cells = res["data"]["ranges"][0]["cells"]
+    except Exception:
+        rep.warn("S7L", "嵌入电子表格返回结构异常（跳过在线校验）")
+        return
+    if len(cells) < 12 or any(len(r) < 3 for r in cells[:12]):
+        rep.fail("S7L", "嵌入电子表格应有 3 列、表头 + 11 行（A1:C12）")
+        return
+    header = [str(c.get("value", "")).strip() for c in cells[0][:3]]
+    rep.check(header == ["模块", "填写项", "运营填写"], "S7L",
+              f"嵌入表表头须为 模块｜填写项｜运营填写，当前：{header}")
+    rows = cells[1:12]
+    col_a = [str(r[0].get("value", "")).strip() for r in rows]
+    col_b = [str(r[1].get("value", "")).strip() for r in rows]
+    all_text = col_a + col_b
+    for need in ["运营负责人", "更新时间", "商品 ASIN 链接", "广告花费", "广告销售额", "ACOS",
+                 "运营策略描述", "竞品动作与我们的应对", "开发需求", "下一步方向", "原因、时间点"]:
+        rep.check(any(need in b for b in all_text), "S7L", f"嵌入表缺少单独填写项：{need}")
+
+    def dv(r, c=2):
+        return (cells[r - 1][c].get("data_validation") or {})
+
+    dv2, dv10, dv11 = dv(2), dv(10), dv(11)
+    rep.check(dv2.get("type") == "list" and all(n in dv2.get("items", []) for n in ["{{运营1}}", "{{运营2}}", "{{运营3}}", "{{运营4}}", "{{运营5}}"]),
+              "S7M", "C2 运营负责人须为真实单选下拉，含 5 名固定运营")
+    rep.check(dv10.get("type") == "list" and dv10.get("support_multiple_values") is True
+              and all(o in dv10.get("items", []) for o in ["改款", "配件", "包装", "质量", "降本", "无"]),
+              "S7M", "C10 开发需求须为真实多选下拉，含 改款/配件/包装/质量/降本/无")
+    rep.check(dv11.get("type") == "list" and all(o in dv11.get("items", []) for o in ["加大", "维持", "补货", "清货", "停售"]),
+              "S7M", "C11 下一步方向须为真实单选下拉，含 加大/维持/补货/清货/停售")
+    f7 = str(cells[6][2].get("formula") or "")
+    rep.check("C5" in f7 and "C6" in f7 and "/" in f7, "S7N", f"C7 ACOS 须用公式自动算，当前：{f7 or '无公式'}")
+
+    flt = run_cli(["+filter-list", "--spreadsheet-token", token, "--sheet-id", sheet_id])
+    if not flt or not flt.get("ok"):
+        rep.warn("S7F", "无法读取嵌入表筛选器（跳过在线校验）")
+        return
+    ranges = []
+    for sh in flt.get("data", {}).get("sheets", []):
+        for f in sh.get("filters", []):
+            ranges.append((f.get("details") or {}).get("range", ""))
+    rep.check("A1:C12" in ranges, "S7F", f"嵌入表须对 A1:C12 建真实筛选器，当前筛选范围：{ranges}")
 
 
 def main():
@@ -408,6 +432,17 @@ def main():
     content = load_content(args)
     rep = Report()
     check_all(content, rep)
+    if args.doc:
+        try:
+            root = ET.fromstring("<root>" + content + "</root>")
+            sh = next(root.iter("sheet"), None)
+            if sh is not None:
+                token = (sh.attrib.get("token") or "").strip()
+                sid = (sh.attrib.get("sheet-id") or sh.attrib.get("sheet_id") or "").strip()
+                if token and sid:
+                    check_sheet_live(token, sid, rep)
+        except Exception:
+            pass
     print(f"通过 {rep.passed} 项；FAIL {len(rep.fails)} 项；WARN {len(rep.warns)} 项")
     for code, msg in rep.fails:
         print(f"[FAIL {code}] {msg}")

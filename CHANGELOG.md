@@ -6,6 +6,7 @@
 
 - `amazon-product-development-doc-writer-lite` 同步工作版：新增第七段「七、运营策略」留空给运营填（OPERATIONS_FEEDBACK_V1）；侵权排查升级 IP_CHECK_GATE_V2（五列表 + 表内「附图」格只放裁剪图纸、多图横排）；新增 LAYOUT_GATE_V1、`references/layout-golden.md`、`references/ip-check-linkfox.md`、`scripts/check_dev_doc_layout.py` 自动校验（FAIL 0 才交付）。
 - 免费查侵权补四站：EUIPO DesignView、AiPrice 外观以图搜、WIPO Global Brand Database 品牌标志以图搜、TinEye 版权反查。
+- 第七段「运营策略」改版：去掉勾选框和卖家精灵可看的数据项，改成提示句 + 空白行；「运营策略（重点）」行留大块空白专门写策略；校验脚本同步加规则。
 - [升级说明](docs/history/2026-12-28-简化版开发文档七段式与IP_V2.md)
 
 ## 2026-12-21 公用版

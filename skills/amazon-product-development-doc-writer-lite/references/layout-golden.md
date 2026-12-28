@@ -93,38 +93,17 @@
 <img path="@./供应商主图.png" caption="供应商 1688 商品页主图：……"/>
 
 <h1>七、运营策略</h1>
-<p>运营填写：交接时填第一版，之后每月更新一次；数据看卖家精灵，这里只写你的动作、思路和需要开发配合的地方。每个小点单独填，有内容就写。</p>
+<p>运营填写：交接时填第一版，之后每月更新一次；数据看卖家精灵，卖点和页面已写在前面，这里只写你的运营思路、竞品应对、需要开发配合的事和下一步。</p>
 <table>
-  <colgroup><col width="110"/><col width="170"/><col width="440"/></colgroup>
+  <colgroup><col width="110"/><col width="270"/><col width="340"/></colgroup>
   <thead><tr><th vertical-align="top"><p>模块</p></th><th vertical-align="top"><p>填写项</p></th><th vertical-align="top"><p>运营填写</p></th></tr></thead>
   <tbody>
     <tr><td vertical-align="top"><p>基础信息</p></td><td vertical-align="top"><p>运营负责人</p></td><td vertical-align="top"><p>　</p></td></tr>
     <tr><td vertical-align="top"><p>基础信息</p></td><td vertical-align="top"><p>更新时间</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>目标人群</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>核心卖点</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>上架节奏</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>定价与促销</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>广告打法</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>阶段目标</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>详细描述（重点，自由写）</p></td><td vertical-align="top"><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>页面改动</p></td><td vertical-align="top"><p>标题</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>页面改动</p></td><td vertical-align="top"><p>主图</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>页面改动</p></td><td vertical-align="top"><p>五点</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>页面改动</p></td><td vertical-align="top"><p>A+</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>页面改动</p></td><td vertical-align="top"><p>视频</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>页面改动</p></td><td vertical-align="top"><p>改动原因与时间</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>竞品应对</p></td><td vertical-align="top"><p>关注竞品</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>竞品应对</p></td><td vertical-align="top"><p>对方动作</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>竞品应对</p></td><td vertical-align="top"><p>我们的应对</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>改款</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>配件</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>包装</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>质量</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>降本</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>具体要求与期望时间</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>下一步计划</p></td><td vertical-align="top"><p>方向（加大/维持/清货/停售）</p></td><td vertical-align="top"><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>下一步计划</p></td><td vertical-align="top"><p>原因与时间点</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
-    <tr><td vertical-align="top"><p>下一步计划</p></td><td vertical-align="top"><p>下批想改什么</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
+    <tr><td vertical-align="top"><p>运营策略</p></td><td vertical-align="top"><p>运营策略描述（重点，自由写）</p></td><td vertical-align="top"><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p><p>　</p></td></tr>
+    <tr><td vertical-align="top"><p>竞品应对</p></td><td vertical-align="top"><p>竞品动作与我们的应对</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
+    <tr><td vertical-align="top"><p>开发需求</p></td><td vertical-align="top"><p>需要开发配合什么（改款/配件/包装/质量/降本）</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
+    <tr><td vertical-align="top"><p>下一步计划</p></td><td vertical-align="top"><p>下一步方向（加大/维持/清货/停售）与原因、时间点</p></td><td vertical-align="top"><p>　</p><p>　</p></td></tr>
   </tbody>
 </table>
 ```
@@ -141,7 +120,7 @@
 | 6 | 「四」= `IP 风险：🟢/🟡/🔴　…（日期 初筛，不等于零风险）` 一行 → **五列表** `排查项｜结论｜证据｜附图｜我们的动作`（旧三/四列表必须改）→ 命中了在先专利且有图纸的，把**只含图纸的裁剪图**放进该行「附图」格：每件 1 张、1–3 件；同格多件用 `<grid>` 2 列横向并排；像的 caption `US D1,0xx,xxx 附图（Active，相似度 0.74，雷达疑似侵权）`，不像的 `USDxxxxxxx 附图（Active，不像）`。**不要把整页专利首页放进去，也不要在表外另起 `<img>` 竖着堆**；无命中/无图在附图格写 `—` / 「无附图」。 |
 | 7 | 「五」= **7 列**关键词表（关键词｜站点月搜索量（数据期、来源）｜高销量源 ASIN｜使用位置｜亚马逊同比｜Google 同比｜Pinterest 同比）+ 类目一行；关键词统一 `English（中文翻译）`；使用位置写「主投/探索/页面辅助/排除：原因」；缺数写 `无可比` / `—` / `未取到`，不补 0。 |
 | 8 | 「六」每个供应商严格四行：约 15 字短说明 → 1688 链接独占一段 → 供应商图 → 短图注；只列主供，不写“备选/候选”。 |
-| 9 | 「七、运营策略」固定在全文最后：H1 → 一句填写说明 → **3 列表** `模块｜填写项｜运营填写`（110/170/440），固定 27 行，**每个小点单独一行、第三列单独留空**（基础信息 2 / 运营策略 7 / 页面改动 6 / 竞品应对 3 / 开发需求 6 / 下一步计划 3）；短项留 1 个空白段、长项 2 个、`详细描述（重点，自由写）` 留 10 个空白段形成大空格。**不用勾选框 `☐`**；**不放卖家精灵能看到的数据**（月销、转化率、ACOS、自然排名、BSR、销量）；开发只留空表，不代填、不写示例数据、不加图片；空表 ≤480 字符，不占前六段上限。 |
+| 9 | 「七、运营策略」固定在全文最后：H1 → 一句填写说明 → **3 列表** `模块｜填写项｜运营填写`（110/270/340），固定 6 行：基础信息（运营负责人 / 更新时间）、运营策略描述（重点，自由写，留 10 个空白段的大空格）、竞品动作与我们的应对、需要开发配合什么（改款/配件/包装/质量/降本）、下一步方向与原因时间。**不含美工项**（标题/主图/五点/A+/视频）、**不重复问开发文档已写的卖点等**、**不放卖家精灵能看到的数据**、**不用 `☐`**；开发只留空表，不代填、不加图片；空表 ≤480 字符，不占前六段上限。 |
 | 10 | **每张图都必须有 caption**（短句）；同一张图不跨段复用（尤其别把竞品主图又放进「二」）；**多张图一律用 `<grid>` 横向并排**（参考文档二段 3 栏、三段 4 栏；表内多图也同理），不要竖着一列堆；分节之间最多留 1 个空 `<p></p>`，不要成串空段。 |
 | 11 | 前六段正文纯文本约 2,420 字符 / 860 汉字（±15%，硬上限 2,860 字符）；「七、运营策略」空表模板另计 ≤480 字符。超了删解释留事实，不加章节。 |
 

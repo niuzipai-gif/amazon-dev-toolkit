@@ -383,6 +383,19 @@ def check_all(content, rep):
             rep.check(not found_forbid, "S7i", f"运营表不要放卖家精灵能看的数据项：{found_forbid}")
             found_design = [k for k in S7_FORBIDDEN_DESIGN if k in s7_text]
             rep.check(not found_design, "S7j", f"运营表不要放美工执行的项（标题/主图/五点/A+/视频）：{found_design}")
+            owner_cell = ""
+            for tr in rows7:
+                tds = tr.findall("./td")
+                if len(tds) == 3 and "运营负责人" in text_of(tds[1]):
+                    owner_cell = text_of(tds[2]).strip()
+                    break
+            owner_opts = [x.strip() for x in owner_cell.split("/") if x.strip()]
+            fixed_ok = (
+                len(owner_opts) >= 2
+                and "改款 / 配件 / 包装 / 质量 / 降本 / 无" in s7_text
+                and "加大 / 维持 / 补货 / 清货 / 停售" in s7_text
+            )
+            rep.check(fixed_ok, "S7k", "运营表须预置固定选项：运营负责人名单（用 / 分隔）、开发需求选项、下一步方向选项，运营删掉不用的即可")
 
 
 def main():

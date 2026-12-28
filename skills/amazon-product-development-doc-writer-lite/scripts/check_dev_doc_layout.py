@@ -26,8 +26,8 @@ H1_EXPECT = [
     "六、供应商链接",
     "七、运营策略",
 ]
-S7_REQUIRED = ["基础信息", "运营策略", "竞品应对", "开发需求", "下一步计划"]
-S7_REQUIRED_ITEMS = ["运营负责人", "更新时间", "运营策略描述", "竞品动作与我们的应对", "需要开发配合什么", "下一步方向"]
+S7_REQUIRED = ["基础信息", "广告投放", "运营策略", "竞品应对", "开发需求", "下一步计划"]
+S7_REQUIRED_ITEMS = ["运营负责人", "更新时间", "广告花费", "运营策略描述", "竞品动作与我们的应对", "需要开发配合什么", "下一步方向"]
 S7_FORBIDDEN = ["月销", "转化率", "ACOS", "自然排名", "BSR", "销量"]
 S7_FORBIDDEN_DESIGN = ["标题", "主图", "五点", "A+", "视频"]
 BODY_CHAR_LIMIT = 2860   # 前六段正文（不含「七、运营策略」空表模板）
@@ -374,7 +374,7 @@ def check_all(content, rep):
                     detail_p = len(ps2)
             rep.check(not bad7, "S7e", f"运营表每行须是「模块｜填写项｜留空格」，且不能用勾选框：{bad7[:4]}")
             missing7 = [k for k in S7_REQUIRED if not any(k in m for m in modules7)]
-            rep.check(not missing7, "S7f", f"运营表缺少固定模块：{missing7}（须含 基础信息/运营策略/竞品应对/开发需求/下一步计划）")
+            rep.check(not missing7, "S7f", f"运营表缺少固定模块：{missing7}（须含 基础信息/广告投放/运营策略/竞品应对/开发需求/下一步计划）")
             missing_items = [k for k in S7_REQUIRED_ITEMS if not any(k in m for m in items7)]
             rep.check(not missing_items, "S7g", f"运营表缺少单独填写项：{missing_items}（每个小点须单独一行、单独留空）")
             rep.check(detail_p >= 8, "S7h", f"「运营策略描述」行须留大块空白（至少 8 个段落），当前 {detail_p} 段")

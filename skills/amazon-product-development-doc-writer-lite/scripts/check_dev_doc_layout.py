@@ -70,7 +70,7 @@ class Report:
 
 def load_content(args):
     if args.doc:
-        cmd = ["lark-cli", "docs", "+fetch", "--as", "user", "--doc", args.doc, "--doc-format", "xml"]
+        cmd = ["lark-cli", "docs", "+fetch", "--as", "user", "--doc", args.doc, "--detail", "full", "--doc-format", "xml"]
         p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
         if p.returncode != 0:
             raise SystemExit("lark-cli fetch 失败：\n" + p.stderr[:2000])
@@ -398,7 +398,13 @@ def check_all(content, rep):
         rep.check(bool(re.search(r"预计到货月\s*\d{4}-\d{2}", intro_txt)) and
                   bool(re.search(r"去年同月[^。]{0,12}\d{4}-\d{2}", intro_txt)),
                   "S5p", "趋势表前须用一句话写明预计到货月、去年同月（带具体年月）")
-        rep.check("口径不同" in intro_txt, "S5q", "趋势表前须提醒：近一年柱状图与主表月搜索量口径不同，看趋势用")
+        rep.check("口径不同" in intro_txt or "不是同一个口径" in intro_txt, "S5q", "趋势表前须提醒：近一年柱状图与主表月搜索量口径不同，看趋势用")
+        intro_els = [b for b in s5[idx_main + 1:idx_trend] if b.tag == "p"]
+        hl_n = sum(1 for b in intro_els for sp in b.iter("span")
+                   if "light-yellow" in (sp.attrib.get("background-color") or "")
+                   or "255,246,122" in (sp.attrib.get("background-color") or ""))
+        rep.check(1 <= hl_n <= 3, "S5s",
+                  f"趋势表前说明须用 1–3 处浅黄重点标注（短结论/关键数字，如不是同一个口径、预计到货月、去年同月）；当前 {hl_n} 处")
         idx_cat = next((i for i, b in enumerate(s5) if b.tag == "p" and text_of(b).startswith("类目")), -1)
         rep.check(idx_cat > idx_trend, "S5r", "顺序须为：关键词主表 → 趋势表 → 类目一行")
 

@@ -92,6 +92,10 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
             "到货月按开发日 +1.5 个月估算",
             "去年同月取到货月前一年的同一个月份",
             "口径不同",
+            "1 句大白话说明",
+            "1–3 处浅黄标关键点",
+            "关键词/趋势大表格不逐格标黄",
+            "不是同一个口径",
             "不占前六段 2860 字符上限",
         ):
             self.assertIn(phrase, self.text)

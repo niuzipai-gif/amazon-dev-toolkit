@@ -82,6 +82,20 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         self.assertNotIn("四列关键词表", self.text)
         self.assertIn("站外缺数不阻断交付", self.text)
 
+    def test_keyword_twelve_month_trend_table_is_explicit(self):
+        for phrase in (
+            "固定两张表",
+            "近 12 个月月搜索量趋势（YYYY-MM～YYYY-MM）",
+            "预计到货月 YYYY-MM 去年同月 YYYY-MM 搜索量",
+            "每个词在趋势格放一张最近 12 个完整月的月搜索量柱状图截图",
+            "不单独放表外、不另加 caption",
+            "到货月按开发日 +1.5 个月估算",
+            "去年同月取到货月前一年的同一个月份",
+            "口径不同",
+            "不占前六段 2860 字符上限",
+        ):
+            self.assertIn(phrase, self.text)
+
     def test_operations_feedback_blank_template_is_explicit(self):
         for phrase in ("OPERATIONS_FEEDBACK_V2", "嵌入飞书电子表格", "<sheet type=\"blank\"/>", "模块｜填写项｜运营填写", "每个小点单独一行", "不用勾选框", "商品 ASIN 链接", "广告花费（$）", "广告销售额（$）", "ACOS（自动算，不用填）", "运营策略描述（重点，自由写）", "美工的事不写进表", "卖家精灵能看到的数据不写", "没变写", "没有写", "省时间填法", "固定选项预置", "+dropdown-set", "+filter-create", "A1:C12", "多选", "{{运营1}} / {{运营2}} / {{运营3}} / {{运营4}} / {{运营5}}", "改款 / 配件 / 包装 / 质量 / 降本 / 无", "加大 / 维持 / 补货 / 清货 / 停售"):
             self.assertIn(phrase, self.text)

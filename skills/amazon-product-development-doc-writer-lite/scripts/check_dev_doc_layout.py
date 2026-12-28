@@ -175,6 +175,9 @@ def check_all(content, rep):
     src_sections = {}
     for name, blocks_ in sections.items():
         for b in blocks_:
+            # 第五段趋势柱状图放在表格单元格里，自带图例和月份，不另加 caption
+            if name == H1_EXPECT[4] and b.tag == "table":
+                continue
             for im in ([b] if b.tag == "img" else list(b.iter("img"))):
                 cap = (im.attrib.get("caption") or "").strip()
                 if not cap:
@@ -195,9 +198,23 @@ def check_all(content, rep):
     plain = re.sub(r"\s+", "", text_of(root))
     cjk = len(re.findall(r"[\u4e00-\u9fff]", plain))
     s7_plain_len = len(norm("七、运营策略") + "".join(norm(text_of(b)) for b in sec(H1_EXPECT[6])))
+    # 第五段第二张趋势表是运营要看的固定数据表（每词一行图+去年同月数值），不占正文说明字数
+    kw_trend_len = 0
+    kw_trend_note_len = 0
+    if H1_EXPECT[4] in sections:
+        s5_all = sec(H1_EXPECT[4])
+        kw_t5 = [b for b in s5_all if b.tag == "table"]
+        if len(kw_t5) >= 2:
+            kw_trend_len = len(norm(text_of(kw_t5[1])))
+            kw_trend_note_len = sum(
+                len(norm(text_of(b))) for b in s5_all[s5_all.index(kw_t5[0]) + 1:s5_all.index(kw_t5[1])]
+                if b.tag == "p"
+            )
     body_len = len(plain)
     if H1_EXPECT[6] in sections:
         body_len = len(plain) - s7_plain_len
+    if kw_trend_len:
+        body_len -= kw_trend_len + kw_trend_note_len
     if body_len > BODY_CHAR_LIMIT:
         rep.fail("V1", f"前六段正文纯文本 {body_len} 字符，超过硬上限 {BODY_CHAR_LIMIT}（约 860 汉字，±15%）；删解释留事实")
     elif len(plain) < 1800:
@@ -298,14 +315,16 @@ def check_all(content, rep):
     # ---------- 五、关键词与类目 ----------
     s5 = sec(H1_EXPECT[4])
     t5s = [b for b in s5 if b.tag == "table"]
-    if rep.check(len(t5s) == 1, "S5a", f"「五、关键词与类目」应有且仅有 1 张关键词表，当前 {len(t5s)} 张"):
+    main_rows = []
+    if rep.check(len(t5s) >= 1, "S5a", "「五、关键词与类目」缺少 7 列关键词主表"):
         raw_h = table_header(t5s[0])
         h = [norm(x) for x in raw_h]
         ok = (len(h) == 7 and h[0] == "关键词" and "月搜索量" in h[1] and
               h[2] == norm("高销量源 ASIN") and h[3] == "使用位置" and h[4:] == ["亚马逊同比", "Google同比", "Pinterest同比"])
         rep.check(ok, "S5b", f"关键词表须为 7 列：关键词｜<站点> 月搜索量（数据期、来源）｜高销量源 ASIN｜使用位置｜亚马逊同比｜Google 同比｜Pinterest 同比；当前：{raw_h}")
         bad_kw = []
-        for i, tr in enumerate(table_rows(t5s[0]), 1):
+        main_rows = table_rows(t5s[0])
+        for i, tr in enumerate(main_rows, 1):
             tds = tr.findall("./td")
             if len(tds) != 7:
                 rep.fail("S5c", f"关键词表第 {i} 行不是 7 格（{len(tds)} 格）")
@@ -316,6 +335,73 @@ def check_all(content, rep):
         rep.check(not bad_kw, "S5d", f"关键词须写成 English（中文翻译），缺少中文括注：{bad_kw[:5]}")
     rep.check(any(b.tag == "p" and text_of(b).startswith("类目") for b in s5), "S5e",
               "关键词表后缺少一行「类目：…（最终以 Seller Central 可选项为准）」")
+
+    # 第五段第二张表：近 12 个月趋势柱状图（每词一格截图）+ 到货月去年同月搜索量
+    rep.check(len(t5s) == 2, "S5f", f"「五、关键词与类目」须有 2 张表：7 列关键词主表 + 3 列近一年趋势表；当前 {len(t5s)} 张")
+    loose5 = [b.tag for b in s5 if b.tag in ("img", "grid")]
+    rep.check(not loose5, "S5g", f"关键词柱状图只放在趋势表单元格内，不要表外单独放图；当前表外有 {loose5}")
+    if len(t5s) >= 2:
+        trend_t = t5s[1]
+        hdr_t = [norm(x) for x in table_header(trend_t)]
+        hdr_ok = (len(hdr_t) == 3 and hdr_t[0].startswith("关键词") and
+                  "近12个月" in hdr_t[1] and "搜索量趋势" in hdr_t[1] and
+                  "预计到货月" in hdr_t[2] and "去年同月" in hdr_t[2] and "搜索量" in hdr_t[2])
+        rep.check(hdr_ok, "S5h", f"趋势表须为 3 列：关键词（含定位）｜近 12 个月月搜索量趋势（柱状图）｜预计到货月 去年同月搜索量；当前：{table_header(trend_t)}")
+        trend_rows = table_rows(trend_t)
+        if main_rows:
+            rep.check(len(trend_rows) == len(main_rows), "S5i",
+                      f"趋势表应覆盖主表每个关键词（{len(main_rows)} 行），当前 {len(trend_rows)} 行")
+        else:
+            rep.check(len(trend_rows) >= 1, "S5i", "趋势表没有数据行")
+        bad_shape, bad_kw_t, bad_img, bad_val = [], [], [], []
+        tokens_t = []
+        for i, tr in enumerate(trend_rows, 1):
+            tds = tr.findall("./td")
+            if len(tds) != 3:
+                bad_shape.append(f"第{i}行{len(tds)}格")
+                continue
+            kt = text_of(tds[0])
+            if not ("（" in kt and "）" in kt):
+                bad_kw_t.append(kt)
+            imgs_t = tds[1].findall(".//img")
+            if len(imgs_t) != 1:
+                bad_img.append(f"第{i}行{len(imgs_t)}张")
+            else:
+                tok = imgs_t[0].attrib.get("src") or imgs_t[0].attrib.get("token") or imgs_t[0].attrib.get("url") or ""
+                tokens_t.append(tok or f"__missing__{i}")
+            val = norm(text_of(tds[2]))
+            if not re.fullmatch(r"[\d,]+|—|-|无数据", val):
+                bad_val.append(f"第{i}行「{val}」")
+        rep.check(not bad_shape, "S5j", f"趋势表每行须 3 格；异常：{bad_shape[:5]}")
+        rep.check(not bad_kw_t, "S5k", f"趋势表关键词也须写 English（中文翻译），缺中文括注：{bad_kw_t[:5]}")
+        rep.check(not bad_img, "S5l", f"趋势表每词须在趋势格放且只放 1 张柱状图截图；异常：{bad_img[:5]}")
+        rep.check(len(tokens_t) == len(set(tokens_t)), "S5m", "趋势表有重复使用同一张柱状图，每个关键词须用各自的一张截图")
+        rep.check(not bad_val, "S5n", f"趋势表到货月去年同月搜索量须为具体数字（无数据写—），异常：{bad_val[:5]}")
+        # 关键词顺序须与主表一致（用英文词头比对，忽略括号里的翻译/定位）
+        if main_rows and len(main_rows) == len(trend_rows):
+            main_bases = []
+            for tr in main_rows:
+                tds = tr.findall("./td")
+                if tds:
+                    main_bases.append(norm(text_of(tds[0])).split("（")[0].lower())
+            trend_bases = []
+            for tr in trend_rows:
+                tds = tr.findall("./td")
+                if tds:
+                    trend_bases.append(norm(text_of(tds[0])).split("（")[0].lower())
+            rep.check(main_bases == trend_bases, "S5o",
+                      f"趋势表关键词顺序须与主表一致；主表 {main_bases[:3]}…，趋势表 {trend_bases[:3]}…")
+        # 表前说明须写到货月、去年同月、数据口径不同
+        idx_main = s5.index(t5s[0])
+        idx_trend = s5.index(t5s[1])
+        intro_txt = "".join(text_of(b) for b in s5[idx_main + 1:idx_trend] if b.tag == "p")
+        rep.check(bool(re.search(r"预计到货月\s*\d{4}-\d{2}", intro_txt)) and
+                  bool(re.search(r"去年同月[^。]{0,12}\d{4}-\d{2}", intro_txt)),
+                  "S5p", "趋势表前须用一句话写明预计到货月、去年同月（带具体年月）")
+        rep.check("口径不同" in intro_txt, "S5q", "趋势表前须提醒：近一年柱状图与主表月搜索量口径不同，看趋势用")
+        idx_cat = next((i for i, b in enumerate(s5) if b.tag == "p" and text_of(b).startswith("类目")), -1)
+        rep.check(idx_cat > idx_trend, "S5r", "顺序须为：关键词主表 → 趋势表 → 类目一行")
+
 
     # ---------- 六、供应商链接 ----------
     s6 = sec(H1_EXPECT[5])

@@ -198,7 +198,7 @@ description: Use when the user wants a short, boss-readable Amazon product-devel
    - **第二站 AiPrice**（需登录，`aiprice.com/zh-cn/design_patent/index.html`）：选「美国」上传主图（≤2MB，超了先压长边 900 jpg）→「开始查专利」，记「共 N 件 / 高度相似 / 中度相似」和最高相似度那件，翻完中度相似那十几件逐条看有无同类。已登录就跑，没登录标注「仅 DesignView 单站」。
    - **第三站图形商标（WIPO GBDB）**：`branddb.wipo.int/en` → 顶部「品牌标志」tab → 上传压缩主图 → 「搜索」→ 结果页左侧 `Filters` → 知识产权办公室 → 「（美国）美国专利商标局」→ 记过滤后总件数 + 前 60 条有无同形态图形。证据写「WIPO 以图搜（日期）：USPTO N 件，前 60 为……，无同类」。
    - **第四站版权反查（TinEye）**：`tineye.com` 上传主图 → 记 `N matches`。证据写「TinEye（日期）：0 matches；自研 3D 模型+主图」。
-   - 纯文字词搜不到「机车造型卷钞架」这类没有通用名的设计，以图搜才是主路；再 Google Patents 按 3–5 组词（主体词/用途词/组合词/同义词）补漏并逐件开官方页核状态；USPTO tmsearch 查英文标题；有 LinkFox 时先跑 SIF 外观拿候选（保留返回顺序，不重排）。无图则关键词检索并注明「可能漏召回」。
+   - 纯文字词搜不到「{{示例产品}}造型卷钞架」这类没有通用名的设计，以图搜才是主路；再 Google Patents 按 3–5 组词（主体词/用途词/组合词/同义词）补漏并逐件开官方页核状态；USPTO tmsearch 查英文标题；有 LinkFox 时先跑 SIF 外观拿候选（保留返回顺序，不重排）。无图则关键词检索并注明「可能漏召回」。
 2. 用户确认付费后按需跑睿观（参数见 `references/ip-check-linkfox.md`）：
    - 外观：`imageUrl`=白底主图、`queryMode=hybrid`、`regions=目标站点`（默认 US）、`patentStatus=1`、`enableRadar=true`、`topNumber=100`。
    - 文字商标：`productTitle`=完整英文标题、`productText`=五点/描述、`regions=US`、`limit=100`。

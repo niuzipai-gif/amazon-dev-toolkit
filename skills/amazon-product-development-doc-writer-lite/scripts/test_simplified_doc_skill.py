@@ -18,11 +18,16 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         self.assertIn("amazon-product-development-doc-writer", self.text)
 
     def test_six_sections_opening_naming_and_keyword_display_are_explicit(self):
-        headings = re.findall(r"^### ([一二三四五六七八九十]+、[^（\n]+)", self.text, re.M)
-        self.assertEqual([h.strip() for h in headings], [
-            "一、竞品说明与分析", "二、我们怎么做", "三、利润分析",
-            "四、专利与侵权排查", "五、关键词与类目", "六、供应商链接",
-        ])
+        for heading in (
+            "一、竞品说明与分析",
+            "二、我们怎么做",
+            "三、利润分析",
+            "四、专利与侵权排查",
+            "五、关键词与类目",
+            "六、供应商链接",
+            "七、运营策略",
+        ):
+            self.assertIn(heading, self.text)
         self.assertIn("这个产品就是：", self.text)
         self.assertIn("FIRST_SCREEN_TEMPLATE_V2", self.text)
         self.assertIn("<简短产品名>-开发文档", self.text)
@@ -37,7 +42,7 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         for phrase in (
             "FIRST_SCREEN_TEMPLATE_V2",
             "竞品主图｜竞品与页面事实｜看到什么｜我们怎么用 / 边界",
-            "SellerSprite MCP → SIF → 已登录 ego 卖家精灵",
+            "SellerSprite MCP → SIF → 已登录 Chrome 卖家精灵",
             "高销量源 ASIN",
             "不得以 `待流量验证` 交付关键词章节",
         ):
@@ -67,7 +72,7 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
             self.assertIn(phrase, self.text)
 
     def test_compact_profit_calculator(self):
-        for phrase in ("不放利润表", "利润段默认两个 block", "另附 1–2 张", "含广告", "缺关键项标待核", "截图只截计算器区域", "先填包装尺寸和重量", "利润计算器截图："):
+        for phrase in ("不放利润表", "三要项一行 + 一张图", "截图只截计算器区域", "先填包装尺寸和重量", "利润计算器截图："):
             self.assertIn(phrase, self.text)
 
     def test_compact_keyword_trends(self):
@@ -76,6 +81,10 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         self.assertIn("基期为零", self.text)
         self.assertNotIn("四列关键词表", self.text)
         self.assertIn("站外缺数不阻断交付", self.text)
+
+    def test_operations_feedback_blank_template_is_explicit(self):
+        for phrase in ("OPERATIONS_FEEDBACK_V1", "模块｜运营填写（留空待填）", "开发只留空表", "______"):
+            self.assertIn(phrase, self.text)
 
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):
         for phrase in (

@@ -18,7 +18,7 @@
    ▼
 找货算成本  alibaba-1688-sourcing-cost      1688 找供应商、报价与 BOM 核算、供应商沟通话术
    ▼
-开发文档    amazon-product-development-doc-writer-lite   简化版六段式（默认）
+开发文档    amazon-product-development-doc-writer-lite   简化版七段式·含运营策略（默认）
             amazon-product-development-doc-writer        完整版七章
    ▼
 上架文档    amazon-listing-doc-writer       按站点模板写中英或多语上架文案

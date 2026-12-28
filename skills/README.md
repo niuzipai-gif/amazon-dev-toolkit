@@ -11,7 +11,7 @@
 | 选方向 | [`amazon-clp-market-research`](amazon-clp-market-research/SKILL.md) | 用 `/clp/ASIN` 页面找关联竞品和属性分组线索 | Amazon 前台 |
 | 立项前 | [`amazon-patent-check`](amazon-patent-check/SKILL.md) | Google Patents、USPTO、WIPO 零成本排查外观专利和商标，风险分三级，缺关键证据暂停判断 | ego-browser |
 | 找货 | [`alibaba-1688-sourcing-cost`](alibaba-1688-sourcing-cost/SKILL.md) | 1688 找供应商、逐 SKU 配图、按书面报价核每套成本；代写供应商消息 | ego-browser、1688 登录 |
-| 开发文档 | [`amazon-product-development-doc-writer-lite`](amazon-product-development-doc-writer-lite/SKILL.md) | **默认。** 六段式简化版：竞品、我们怎么做、利润、专利、关键词、供应商，约 2,300 字符 | 卖家精灵、飞书 `lark-cli` |
+| 开发文档 | [`amazon-product-development-doc-writer-lite`](amazon-product-development-doc-writer-lite/SKILL.md) | **默认。** 七段式简化版：竞品、我们怎么做、利润、专利与侵权排查（V2 五列表+表内附图）、关键词、供应商、运营策略（留空给运营填），前六段约 2,300 字符 + 第七段空表 ≤460 字符；附排版校验脚本 | 卖家精灵、飞书 `lark-cli` |
 | 开发文档 | [`amazon-product-development-doc-writer`](amazon-product-development-doc-writer/SKILL.md) | 七章完整版开发档案 | 卖家精灵、飞书 `lark-cli` |
 | 上架文档 | [`amazon-listing-doc-writer`](amazon-listing-doc-writer/SKILL.md) | 按英国、欧盟、美国模板写上架文档，逐国核类目和关键词 | 卖家精灵、飞书 `lark-cli` |
 | 落库 | [`erp-dev-product-fill`](erp-dev-product-fill/SKILL.md) | 把定稿的开发和上架文档先预览差异，经授权后更新指定字段。字段表是某家公司 ERP 的示例，先看自己的 ERP 再改 | ego-browser、ERP 登录 |

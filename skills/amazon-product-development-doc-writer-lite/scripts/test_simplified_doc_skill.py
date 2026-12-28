@@ -83,7 +83,7 @@ class SimplifiedDevelopmentSkillContractTests(unittest.TestCase):
         self.assertIn("站外缺数不阻断交付", self.text)
 
     def test_operations_feedback_blank_template_is_explicit(self):
-        for phrase in ("OPERATIONS_FEEDBACK_V1", "模块｜运营填写", "不用勾选框", "运营策略（重点）", "不写卖家精灵能看到的数据", "______"):
+        for phrase in ("OPERATIONS_FEEDBACK_V1", "模块｜填写项｜运营填写", "每个小点单独一行", "不用勾选框", "详细描述（重点，自由写）", "不写卖家精灵能看到的数据"):
             self.assertIn(phrase, self.text)
 
     def test_new_development_docs_require_direct_my_library_creation_and_readback(self):

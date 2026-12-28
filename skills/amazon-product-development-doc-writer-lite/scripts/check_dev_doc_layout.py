@@ -26,7 +26,13 @@ H1_EXPECT = [
     "六、供应商链接",
     "七、运营策略",
 ]
-S7_REQUIRED = ["基础信息", "运营策略", "页面", "竞品", "开发需求", "下一步"]
+S7_REQUIRED = ["基础信息", "运营策略", "页面改动", "竞品应对", "开发需求", "下一步计划"]
+S7_REQUIRED_ITEMS = [
+    "运营负责人", "更新时间", "目标人群", "核心卖点", "上架节奏", "定价与促销",
+    "广告打法", "阶段目标", "详细描述", "标题", "主图", "五点", "A+", "视频",
+    "改动原因", "关注竞品", "对方动作", "我们的应对", "改款", "配件", "包装",
+    "质量", "降本", "具体要求", "方向", "原因与时间", "下批想改",
+]
 S7_FORBIDDEN = ["月销", "转化率", "ACOS", "自然排名", "BSR", "销量"]
 BODY_CHAR_LIMIT = 2860   # 前六段正文（不含「七、运营策略」空表模板）
 S7_CHAR_LIMIT = 480      # 「七、运营策略」空表模板上限（只允许固定提示词+空格，不写长文）
@@ -345,36 +351,40 @@ def check_all(content, rep):
         if rep.check(len(t7s) == 1, "S7b", f"「七、运营策略」应有且仅有 1 张运营填写表，当前 {len(t7s)} 张"):
             raw7 = table_header(t7s[0])
             hdr7 = [norm(x) for x in raw7]
-            rep.check(len(hdr7) == 2 and hdr7[0] == "模块" and "运营填写" in hdr7[1], "S7c",
-                      f"运营表须为 2 列：模块｜运营填写，当前：{raw7}")
+            rep.check(len(hdr7) == 3 and hdr7[0] == "模块" and hdr7[1] == "填写项" and hdr7[2] == "运营填写", "S7c",
+                      f"运营表须为 3 列：模块｜填写项｜运营填写，当前：{raw7}")
             rows7 = table_rows(t7s[0])
-            rep.check(5 <= len(rows7) <= 8, "S7d", f"运营表应有 5–8 行，当前 {len(rows7)} 行")
+            rep.check(20 <= len(rows7) <= 30, "S7d", f"运营表应有 20–30 行（每个小点单独一行），当前 {len(rows7)} 行")
             bad7 = []
             modules7 = []
-            strategy_p = 0
+            items7 = []
+            detail_p = 0
             for i, tr in enumerate(rows7, 1):
                 tds = tr.findall("./td")
-                if len(tds) != 2:
-                    bad7.append(f"第{i}行不是2格")
+                if len(tds) != 3:
+                    bad7.append(f"第{i}行不是3格")
                     continue
                 c0, c1 = text_of(tds[0]).strip(), text_of(tds[1]).strip()
                 modules7.append(c0)
-                ps1 = tds[1].findall("./p")
+                items7.append(c1)
+                ps2 = tds[2].findall("./p")
                 if not c0 or not c1:
-                    bad7.append(f"第{i}行有空单元格")
-                elif "☐" in c1:
-                    bad7.append(f"第{i}行含勾选框，应改成空白行直接填")
-                elif "____" not in c1 and len(ps1) < 3:
-                    bad7.append(f"第{i}行没有留空横线或空白行")
-                if "运营策略" in c0:
-                    strategy_p = len(ps1)
-            rep.check(not bad7, "S7e", f"运营表每行须有模块名 + 可填空白，且不能用勾选框：{bad7[:4]}")
+                    bad7.append(f"第{i}行模块或填写项为空")
+                elif len(ps2) < 1:
+                    bad7.append(f"第{i}行没有给运营留空")
+                elif "☐" in text_of(tds[2]):
+                    bad7.append(f"第{i}行含勾选框，应改成空白格直接填")
+                if "详细描述" in c1:
+                    detail_p = len(ps2)
+            rep.check(not bad7, "S7e", f"运营表每行须是「模块｜填写项｜留空格」，且不能用勾选框：{bad7[:4]}")
             missing7 = [k for k in S7_REQUIRED if not any(k in m for m in modules7)]
             rep.check(not missing7, "S7f", f"运营表缺少固定模块：{missing7}（须含 基础信息/运营策略/页面改动/竞品应对/开发需求/下一步计划）")
-            rep.check(strategy_p >= 8, "S7g", f"「运营策略」行须留大块空白（至少 8 个段落），当前 {strategy_p} 段")
+            missing_items = [k for k in S7_REQUIRED_ITEMS if not any(k in m for m in items7)]
+            rep.check(not missing_items, "S7g", f"运营表缺少单独填写项：{missing_items}（每个小点须单独一行、单独留空）")
+            rep.check(detail_p >= 8, "S7h", f"「运营策略-详细描述」行须留大块空白（至少 8 个段落），当前 {detail_p} 段")
             s7_text = text_of(t7s[0])
             found_forbid = [k for k in S7_FORBIDDEN if k in s7_text]
-            rep.check(not found_forbid, "S7h", f"运营表不要放卖家精灵能看的数据项：{found_forbid}")
+            rep.check(not found_forbid, "S7i", f"运营表不要放卖家精灵能看的数据项：{found_forbid}")
 
 
 def main():

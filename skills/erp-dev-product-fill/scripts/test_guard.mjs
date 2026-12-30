@@ -10,6 +10,10 @@ for (const patch of [{after:""}, {after:"{{示例}}"}, {field:"img_1"}, {field:"
   assert.throws(() => plan({...job,changes:[{...job.changes[0],...patch}]},"base"));
 assert.throws(() => plan({...job,section:"listing",changes:[{...job.changes[0],
   field:"listing_bullets_text",after:"Wrong"}]},"listing"));
+const remarkJob = {...job, changes:[{field:"remark",before:"old",after:"给某负责人",source:"fixture"}]};
+assert.throws(() => plan(remarkJob,"base"));
+assert.equal(plan({...remarkJob,changes:[{...remarkJob.changes[0],
+  after:"运营先看开发文档：https://example.feishu.cn/docx/abc"}]},"base").commit,false);
 const save = plan({...job,action:"save",approvedPreview:preview.proof},"base");
 globalThis.location = {href:preview.url};
 let clicks = 0;

@@ -65,6 +65,9 @@ export function plan(job, section) {
     if (row.field === "sale_price_usd" && !/^\d+(\.\d{1,2})?$/.test(row.after))
       throw new Error("价格格式错误");
     if (row.field === "sale_price_usd" && !(Number(row.after) > 0)) throw new Error("售价须为正");
+    if (row.field === "remark" &&
+        !/^运营先看开发文档：https?:\/\/\S+/.test(row.after.trim()))
+      throw new Error("备注须以「运营先看开发文档：<开发文档链接>」开头，且不写接收人姓名");
     if (section === "listing") {
       const lines = row.after.trim().split(/\r?\n/).filter(x => x.trim());
       const pairs = row.after.match(/（[^）]*[\u3400-\u9fff][^）]*）/g) || [];

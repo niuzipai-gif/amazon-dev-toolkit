@@ -2,6 +2,12 @@
 
 详细改动见 [`docs/history/`](docs/history/)。
 
+## 2026-12-30 ASIN 输出格式固化为全局规则
+
+- `AGENTS.md` 和 `templates/AGENTS.example.md` 新增“ASIN 输出格式（找品 / 开品通用，强制）”：ASIN 必须可点击直达；表格前两列为「主图」「ASIN（直达）」；一款一行，每个 ASIN 在同一行配自己的 Amazon 官方主图；对话回复也按同一排展示，取不到主图写「主图未取到」。
+- `skills/README.md` 同步提示所有 Skill 输出 ASIN 时统一遵守。
+- [升级说明](docs/history/2026-12-30-ASIN输出格式固化.md)
+
 ## 2026-12-28 简化版开发文档：七段式 + 侵权排查 V2 + 排版总闸
 
 - `amazon-product-development-doc-writer-lite` 同步工作版：新增第七段「七、运营策略」留空给运营填（OPERATIONS_FEEDBACK_V1）；侵权排查升级 IP_CHECK_GATE_V2（五列表 + 表内「附图」格只放裁剪图纸、多图横排）；新增 LAYOUT_GATE_V1、`references/layout-golden.md`、`references/ip-check-linkfox.md`、`scripts/check_dev_doc_layout.py` 自动校验（FAIL 0 才交付）。
